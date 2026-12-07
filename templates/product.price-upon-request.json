@@ -30,11 +30,6 @@
             "text": "<p>Contact For Pricing - Call 800.260.5664</p>"
           }
         },
-        "price": {
-          "type": "price",
-          "disabled": true,
-          "settings": {}
-        },
         "description": {
           "type": "description",
           "settings": {}
@@ -56,7 +51,6 @@
         "vendor",
         "rating",
         "text_FMGW4x",
-        "price",
         "description",
         "form",
         "share"

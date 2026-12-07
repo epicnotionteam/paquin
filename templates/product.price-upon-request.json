@@ -24,6 +24,12 @@
           "type": "rating",
           "settings": {}
         },
+        "text_FMGW4x": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Contact For Pricing</p>"
+          }
+        },
         "price": {
           "type": "price",
           "settings": {}
@@ -48,6 +54,7 @@
         "title",
         "vendor",
         "rating",
+        "text_FMGW4x",
         "price",
         "description",
         "form",

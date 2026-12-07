@@ -36,6 +36,7 @@
         },
         "form": {
           "type": "form",
+          "disabled": true,
           "settings": {
             "enable_local_pickup": true,
             "show_gift_card_recipient_form": false

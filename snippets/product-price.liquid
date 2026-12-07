@@ -125,6 +125,7 @@
 {% assign include_tax_line = include_tax_line | default: false %}
 {% assign include_compare_price = include_compare_price | default: true %}
 
+{% unless template.suffix == 'price-upon-request' %}
 <div class="price {{ class_root }}__price {% if compare_at_price_varies %}price--varies{% endif %}">
   {% if include_compare_price %}
     <div
@@ -281,4 +282,5 @@
     {%- endif -%}
   {% endif %}
 </div>
+{% endunless %}
 {% comment %}Inject @pixelunion/shopify-price-ui/price end{% endcomment %}

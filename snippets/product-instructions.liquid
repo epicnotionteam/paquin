@@ -1,31 +1,88 @@
 {% comment %}
-  // Output instruction feed for the current product
+  Documents & Certifications list for the current product (instructions, protocols,
+  certificates, declarations, compliance documents).
+
+  Sources, in this order:
+  1. custom.documents — "Documents" metafield, type "List of files". The link text is each file's
+     alt text (set it in Content > Files > the file > Alt text, e.g. "P17 J1939 Protocol").
+  2. custom.instructions — the original Instructions metafield (links, or entries with a "title").
+     Kept so products that haven't been moved to Documents yet still show their files.
+
+  A document with no alt text / title reads "Instructions". Titled documents also get a type label
+  (Communication Protocol, Certificate, …), see product-document-link.liquid.
+  The same file listed in both metafields is shown once.
 {% endcomment %}
 
-{% if product.metafields.custom.instructions != blank %}
-    {% assign data_source = product.metafields.custom.instructions.value | parse_json %}
-    <div id="product__instructions">
-        <h2 class="h5">Instructions</h2>
-        <ul class="list--link-arrow">
-            {% for item in data_source %}
-				{% comment %} Assign item data to vars {% endcomment %}
-                {% assign item_url = item.url %}
-                {% assign item_title = item.title %}
-                {% if item_url == blank %}
-                    {% assign item_url = item.value %}
-                {% endif %}
-                {% if item_url == blank %}
-                    {% assign item_url = item %}
-                {% endif %}
-                {% comment %} Output item {% endcomment %}
-                {% if item_url != blank %}
-                    <li>
-                        <a href="{{ item_url | escape }}" title="{{ item_title | escape | default: 'View instructions' }}" target="_blank">
-                            {{ item_title | escape | default: 'View instructions' }}
-                        </a>
-                    </li>
-                {% endif %}
-            {% endfor %}
-        </ul>
+{%- liquid
+  assign documents = product.metafields.custom.documents.value
+  assign has_legacy = false
+  if product.metafields.custom.instructions != blank
+    assign has_legacy = true
+  endif
+-%}
+
+{% if documents != blank or has_legacy %}
+  {%- capture document_items -%}
+    {%- assign seen = '|' -%}
+
+    {%- for file in documents -%}
+      {%- liquid
+        if file.media_type == 'image'
+          assign file_url = file | image_url
+        else
+          assign file_url = file.url
+        endif
+        assign file_key = file_url | split: '?' | first | split: '/' | last | downcase
+        assign file_marker = '|' | append: file_key | append: '|'
+      -%}
+      {%- if file_url != blank -%}
+        {%- unless seen contains file_marker -%}
+          {%- assign seen = seen | append: file_key | append: '|' -%}
+          {% render 'product-document-link', url: file_url, title: file.alt %}
+        {%- endunless -%}
+      {%- endif -%}
+    {%- endfor -%}
+
+    {%- if has_legacy -%}
+      {%- assign data_source = product.metafields.custom.instructions.value -%}
+      {%- for item in data_source -%}
+        {%- liquid
+          assign item_url = item.url
+          assign item_title = item.title | default: item.alt
+          if item_url == blank
+            assign item_url = item.value
+          endif
+          if item_url == blank
+            assign item_url = item
+          endif
+          assign file_key = item_url | split: '?' | first | split: '/' | last | downcase
+          assign file_marker = '|' | append: file_key | append: '|'
+        -%}
+        {%- if item_url != blank -%}
+          {%- unless seen contains file_marker -%}
+            {%- assign seen = seen | append: file_key | append: '|' -%}
+            {% render 'product-document-link', url: item_url, title: item_title %}
+          {%- endunless -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+  {%- endcapture -%}
+
+  {%- if document_items != blank -%}
+    <div id="product__instructions" class="product-documents">
+      <h2 class="h5">Documents &amp; Certifications</h2>
+      <ul class="list--link-arrow product-documents__list">
+        {{ document_items }}
+      </ul>
     </div>
+    <style>
+      .product-documents__list .product-document__meta {
+        display: block;
+        margin-top: 2px;
+        font-size: 13px;
+        line-height: 1.4;
+        color: #5c5c5c;
+      }
+    </style>
+  {%- endif -%}
 {% endif %}

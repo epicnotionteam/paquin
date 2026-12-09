@@ -1,0 +1,69 @@
+{%- comment -%}
+  One entry in the product "Documents & Certifications" list (see product-instructions.liquid).
+
+  Accepts:
+  - url:   link to the file (required)
+  - title: display title, normally the file's alt text (Content > Files). When blank the link
+           reads "Instructions", as it did before titles were added.
+
+  A document type label (Protocol, Certificate, Manual, …) is shown after titled documents,
+  worked out from keywords in the title. Keep the keyword lists below in step with how files
+  are titled.
+{%- endcomment -%}
+
+{%- liquid
+  assign file_name = url | split: '?' | first | split: '#' | first | split: '/' | last
+  assign name_parts = file_name | split: '.'
+  assign extension = ''
+  if name_parts.size > 1
+    assign extension = name_parts | last | upcase
+  endif
+
+  assign doc_title = title | strip
+  assign doc_type = ''
+
+  if doc_title == blank
+    assign doc_title = 'Instructions'
+  else
+    # Words padded with spaces so short codes (UL, CE) only match as whole words.
+    assign haystack = doc_title | downcase | replace: '_', ' ' | replace: '-', ' ' | replace: '.', ' ' | replace: ',', ' ' | replace: '(', ' ' | replace: ')', ' ' | replace: '/', ' ' | replace: ':', ' '
+    assign haystack = ' ' | append: haystack | append: ' '
+
+    assign doc_type = 'Document'
+    if haystack contains 'declaration' or haystack contains 'conformity' or haystack contains ' doc '
+      assign doc_type = 'Declaration of Conformity'
+    elsif haystack contains 'rohs' or haystack contains ' reach ' or haystack contains 'prop 65' or haystack contains 'proposition 65' or haystack contains 'conflict mineral' or haystack contains ' cmrt ' or haystack contains ' tsca ' or haystack contains ' pfas '
+      assign doc_type = 'Environmental Compliance'
+    elsif haystack contains 'safety data' or haystack contains ' sds ' or haystack contains ' msds '
+      assign doc_type = 'Safety Data Sheet'
+    elsif haystack contains 'certificate' or haystack contains 'certification' or haystack contains ' cert ' or haystack contains ' ul ' or haystack contains ' csa ' or haystack contains ' atex ' or haystack contains 'iecex' or haystack contains ' ce ' or haystack contains ' ukca ' or haystack contains ' fm ' or haystack contains 'approval'
+      assign doc_type = 'Certificate'
+    elsif haystack contains 'protocol' or haystack contains 'j1939' or haystack contains 'canopen' or haystack contains 'modbus' or haystack contains ' io link ' or haystack contains 'iolink' or haystack contains ' hart ' or haystack contains 'profibus' or haystack contains 'profinet' or haystack contains ' eds ' or haystack contains ' iodd '
+      assign doc_type = 'Communication Protocol'
+    elsif haystack contains 'manual' or haystack contains 'instruction' or haystack contains 'installation' or haystack contains 'operating' or haystack contains 'quick start' or haystack contains 'guide' or haystack contains 'wiring'
+      assign doc_type = 'Manual & Instructions'
+    elsif haystack contains 'data sheet' or haystack contains 'datasheet' or haystack contains 'spec sheet'
+      assign doc_type = 'Data Sheet'
+    elsif haystack contains 'drawing' or haystack contains 'dimension' or haystack contains ' cad ' or haystack contains ' dxf '
+      assign doc_type = 'Drawing'
+    endif
+  endif
+
+  assign meta = doc_type
+  if extension != blank
+    if meta != blank
+      assign meta = meta | append: ' · '
+    endif
+    assign meta = meta | append: extension
+  endif
+-%}
+
+<li class="product-document"{% if doc_type != blank %} data-document-type="{{ doc_type | handleize }}"{% endif %}>
+  <a href="{{ url | escape }}" target="_blank" rel="noopener">
+    {{- doc_title | escape -}}
+    <span class="visually-hidden"> ({% if meta != blank %}{{ meta | escape }}, {% endif %}opens in a new tab)</span>
+  </a>
+  {%- if meta != blank %}
+    <span class="product-document__meta" aria-hidden="true">{{ meta | escape }}</span>
+  {%- endif %}
+</li>

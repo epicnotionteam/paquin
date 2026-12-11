@@ -1,0 +1,584 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "partner-hero": {
+      "type": "hero-internal",
+      "settings": {
+        "heading": "Paquin + Labom: Precision Pressure & Temperature Measurement for the Process Industries",
+        "heading_size": "h1",
+        "content": "<p>Paquin Sensors works with Labom, the German family-owned measurement specialist, on made-to-order instruments for measuring points where standard sensors fall short: clamp-on temperature sensing, diaphragm seal systems, hygienic instrumentation and hydrogen-ready transmitters, each configured for its process.</p>",
+        "link_text": "Explore specialty technologies",
+        "link_url": "#specialty-technologies",
+        "image": "shopify://shop_images/68f7d9412988a0c9115a8378_Sensors_Background_6bd1d9a9-2ecd-4230-9f4c-5506c16b1fbb.webp",
+        "show_jump_links": true
+      }
+    },
+    "partner-intro": {
+      "type": "technology-deep-dive",
+      "blocks": {
+        "stat_1": {
+          "type": "spec",
+          "settings": {
+            "label": "Founded in Hude, Germany",
+            "value": "1968"
+          }
+        },
+        "stat_2": {
+          "type": "spec",
+          "settings": {
+            "label": "Countries with Labom branches and representatives",
+            "value": "40+"
+          }
+        },
+        "stat_3": {
+          "type": "spec",
+          "settings": {
+            "label": "Employees",
+            "value": "~180"
+          }
+        },
+        "stat_4": {
+          "type": "spec",
+          "settings": {
+            "label": "Certified quality management, with PED and ATEX",
+            "value": "ISO 9001"
+          }
+        }
+      },
+      "block_order": [
+        "stat_1",
+        "stat_2",
+        "stat_3",
+        "stat_4"
+      ],
+      "settings": {
+        "heading_small": "Technology Partner",
+        "heading_large": "German Measurement Engineering, Applied by Paquin",
+        "heading_size": "h2",
+        "subheading": "Why Labom",
+        "content": "<p>Labom has specialized in pressure and temperature measurement since 1968. The family-run German company builds instruments to order, configuring process connection, materials, display and measuring range for each measuring point.</p><p>Paquin works with Labom where that engineering pays off: aggressive or hot media, sanitary lines, hydrogen service and hazardous areas, typically for one measuring point or a small set at a time.</p>",
+        "content_more": "",
+        "specs_heading": "Labom at a glance",
+        "products_heading": "Paquin products",
+        "products": [],
+        "anchor": "",
+        "theme": "base",
+        "lead_paragraph": true,
+        "quote": "Especially individual, customised solutions are a trademark.",
+        "quote_source": "Labom",
+        "spec_style": "stats"
+      }
+    },
+    "technology-overview": {
+      "type": "technology-tabs",
+      "settings": {
+        "heading_small": "Technology Overview",
+        "heading_large": "Core Technologies in Depth",
+        "heading_size": "h2",
+        "intro": "The technology behind Labom instruments, with key figures and the Paquin products that use it.",
+        "show_numbering": true,
+        "columns": "3",
+        "layout": "tabs",
+        "open_text": "Explore the technology",
+        "close_text": "Close",
+        "theme": "base",
+        "card_images": false,
+        "product_photo_fallback": true,
+        "video_label": "Watch video"
+      },
+      "blocks": {
+        "tab_1": {
+          "type": "tab",
+          "settings": {
+            "label": "Diaphragm Seal Systems",
+            "summary": "Isolating gauges and transmitters from aggressive, viscous and hot media, from -130 °F to 752 °F and up to 15,229 psi.",
+            "anchor": "diaphragm-seals",
+            "heading": "Protecting the Measurement From the Process",
+            "subheading": "How it works",
+            "content": "<p>A diaphragm seal puts a thin diaphragm between the process and the instrument. A sealed fill fluid carries the pressure across, so the instrument never touches aggressive, viscous or hot media.</p><ul><li><strong>Volume-optimized design</strong> for fast response and small temperature errors</li><li><strong>Wetted materials</strong> from 316L to Hastelloy, tantalum, PTFE or gold</li><li><strong>Fill fluids</strong> for -130 °F to 752 °F (-90 °C to 400 °C)</li></ul>",
+            "content_more": "",
+            "specs_heading": "Key figures",
+            "specs": "Process temperature | -130 °F to 752 °F (-90 °C to 400 °C)\nPressure | Up to 15,229 psi (1,050 bar)\nCapillary length | 1 to 10 m\nCertificates | EN 10204-3.1",
+            "products_heading": "Paquin products",
+            "products": [
+              "da810-diaphragm-seal-for-low-pressure-applications",
+              "db-flanged-diaphragm-seal-with-extension",
+              "dd4200-saddle-flange-for-welding-into-pipes",
+              "dd8050-threaded-diaphragm-seal-for-high-pressure-applications",
+              "de1-flush-mount-threaded-diaphragm-seal"
+            ],
+            "video_url": "https://www.youtube.com/watch?v=XileMJrF8yU",
+            "media_caption": "How a diaphragm seal works (1 min)"
+          }
+        },
+        "tab_2": {
+          "type": "tab",
+          "settings": {
+            "label": "Hygienic Measurement",
+            "summary": "Flush, dead-zone-free designs with Ra ≤ 0.38 µm diaphragms, EHEDG certification and CIP/SIP capability.",
+            "anchor": "hygienic",
+            "heading": "Clean by Design for Food, Beverage & Pharmaceutical Lines",
+            "subheading": "Sanitary engineering",
+            "content": "<p>Flush, laser-welded 316L diaphragms leave no crevices or dead zones where product can collect, and stand up to repeated CIP and SIP cleaning.</p><ul><li><strong>Ra ≤ 0.38 µm</strong> diaphragm finish, with optional electropolishing</li><li><strong>EHEDG Doc. 8 and ASME BPE SF3</strong> certified designs</li><li><strong>Hygienic connections</strong> including Tri-Clamp, DIN 11851 and VARIVENT®</li></ul>",
+            "content_more": "",
+            "specs_heading": "Key figures",
+            "specs": "Diaphragm finish | Ra ≤ 0.38 µm\nCertifications | EHEDG Doc. 8, ASME BPE SF3\nCleaning | CIP and SIP\nPressure | Up to 363 psi (25 bar), DL3/DL4",
+            "products_heading": "Paquin products",
+            "products": [
+              "dl3-dl4-sanitary-tri-clamp",
+              "ca1510-hygienic-design-with-iolink",
+              "bc4200-sanitary-tri-clamp-and-hygienic-process-connections",
+              "bh8-bourdon-tube-pressure-gauge-hygienic-diaphragm-seal-process-connections",
+              "gv4730-hygienic-temperature-transmitter-visual-display"
+            ]
+          }
+        },
+        "tab_3": {
+          "type": "tab",
+          "settings": {
+            "label": "Hydrogen",
+            "summary": "Thin-film sensors and gold-coated diaphragms that counter permeation and embrittlement at up to 15,000 psi.",
+            "anchor": "hydrogen",
+            "heading": "Reliable Pressure Measurement in Hydrogen Service",
+            "subheading": "The hydrogen problem",
+            "content": "<p>Hydrogen can pass through metal diaphragms, dissolve in the fill oil and cause zero-point drift, and it can embrittle the metal itself. Labom has built hydrogen instruments for more than 20 years.</p><ul><li><strong>Thin-film sensor (CA1600)</strong> designed to resist hydrogen embrittlement</li><li><strong>6 µm gold-coated diaphragm</strong> option on the DD8050</li><li><strong>Calculated service life,</strong> documented in a certificate on request</li></ul>",
+            "content_more": "",
+            "specs_heading": "Key figures",
+            "specs": "Pressure range | Up to 15,229 psi (1,050 bar)\nAccuracy | ≤ 0.5 % (CA1600)\nLong-term stability | ≤ 0.1 % per year\nMedia temperature | -40 °F to 248 °F (-40 °C to 120 °C)",
+            "products_heading": "Paquin products",
+            "products": [
+              "ca1600-hydrogen-pressure-transmitter",
+              "dd8050-threaded-diaphragm-seal-for-high-pressure-applications"
+            ]
+          }
+        },
+        "tab_4": {
+          "type": "tab",
+          "settings": {
+            "label": "Digital Transmitters",
+            "summary": "PASCAL pressure and differential pressure transmitters with HART®, PROFIBUS PA and IO-Link, accurate to 0.07 %.",
+            "anchor": "transmitters",
+            "heading": "PASCAL Transmitters: Modular, Accurate and Connected",
+            "subheading": "Smart measurement",
+            "content": "<p>Labom's PASCAL transmitters are built from plug-and-play modules: display, switching and HART® modules can be swapped on site without recalibration.</p><ul><li><strong>0.07 % reference accuracy</strong> and up to 100:1 turndown (CI4350)</li><li><strong>HART®, PROFIBUS PA and IO-Link</strong> communication</li><li><strong>IP69K stainless steel housing</strong> for washdown (CV3300)</li></ul>",
+            "content_more": "",
+            "specs_heading": "Key figures",
+            "specs": "Reference accuracy | 0.07 % (CI4350)\nLong-term stability | 0.1 % over 5 years (CI4350)\nCommunication | 4–20 mA, HART®, PROFIBUS PA, IO-Link\nSafety | SIL2; ATEX, IECEx, UKEX",
+            "products_heading": "Paquin products",
+            "products": [
+              "cv3300-heavy-duty-differential-pressure-transmitter",
+              "ci4350-heavy-duty-differential-pressure-level-transmitter",
+              "ca1510-hygienic-design-with-iolink",
+              "ck5-ns-100-160-mechanical-gauge-integrated-pressure-transmitter"
+            ],
+            "video_url": "https://www.youtube.com/watch?v=ZwobG4Foz-c",
+            "media_caption": "The PASCAL CV4 process transmitter (1 min)"
+          }
+        },
+        "tab_5": {
+          "type": "tab",
+          "settings": {
+            "label": "Temperature",
+            "summary": "Patented clamp-on, inline and MiniTherm Pt100 sensors with response times down to 3 seconds.",
+            "anchor": "temperature",
+            "heading": "Temperature Measurement Without Compromise",
+            "subheading": "Sensing options",
+            "content": "<p>From non-invasive clamp-on sensors to precision transmitters, Labom covers hygienic and industrial temperature measurement with Pt100 class A sensors.</p><ul><li><strong>Clamp-on and inline sensors</strong> that never touch the medium</li><li><strong>MiniTherm</strong> compact sensors with 4–20 mA or IO-Link</li><li><strong>GV4730 transmitter</strong> accurate to ≤ 0.25 K, with t90 = 3 s</li></ul>",
+            "content_more": "",
+            "specs_heading": "Key figures",
+            "specs": "Sensor | Pt100 class A\nAccuracy | ≤ 0.25 K (GV4730)\nRange | -328 °F to 1,112 °F (-200 °C to 600 °C)\nOutputs | Pt100, 4–20 mA, HART®, IO-Link",
+            "products_heading": "Paquin products",
+            "products": [
+              "ga261-non-invasive-clamp-on-resistance-thermometer-pt100-for-pipe-temperature-measurement",
+              "type-series-ga2200-resistance-thermometer-pt100-non-invasive-for-measuring-the-temperature-of-pipe-walls",
+              "ga270-resistance-thermometer-pt100-4-20ma-iolink",
+              "gv4730-hygienic-temperature-transmitter-visual-display",
+              "ga252-resistance-thermometer-pt100-weld-in-thermowell"
+            ]
+          }
+        },
+        "tab_6": {
+          "type": "tab",
+          "settings": {
+            "label": "Mechanical Gauges & Switches",
+            "summary": "Stainless steel gauges to class 0.25 with switch contacts, SIL2 and ATEX, readable without power.",
+            "anchor": "mechanical",
+            "heading": "Mechanical Instruments That Keep Working When the Power Does Not",
+            "subheading": "Gauges and switches",
+            "content": "<p>Stainless steel gauges that need no power and fail visibly, built with the same attention to accuracy as Labom's electronic instruments.</p><ul><li><strong>Accuracy to class 0.25</strong> (BA6)</li><li><strong>Overload protection</strong> up to 50× (BE2)</li><li><strong>Switch contacts</strong> that turn a gauge into a pressure or temperature switch</li></ul>",
+            "content_more": "",
+            "specs_heading": "Key figures",
+            "specs": "Accuracy class | 0.25 / 0.6 (BA6)\nPressure range | Vacuum to 14,500 psi (1,000 bar)\nOverload | Up to 50× (BE2)\nSafety | ATEX/UKEX, SIL2",
+            "products_heading": "Paquin products",
+            "products": [
+              "ba6-high-accuracy-for-test-measurement",
+              "be2-diaphragm-pressure-gauge-14psi-to-362psi-integrated-pressure-switch",
+              "br42-bourdon-tube-visual-pressure-gauge-integrated-mechanical-vacuum-low-medium-high-pressure-switch-diaphragm-seal",
+              "bb2-absolute-gauges-diaphragm-seals-for-chemicals-heavy-duty-applications-ex-requirements",
+              "fu-temperature-switch-integrated-mechanical-visual-gauge"
+            ]
+          }
+        }
+      },
+      "block_order": [
+        "tab_1",
+        "tab_2",
+        "tab_3",
+        "tab_4",
+        "tab_5",
+        "tab_6"
+      ]
+    },
+    "paquin-adds": {
+      "type": "content-blocks",
+      "settings": {
+        "heading_small": "Built to Order",
+        "heading_large": "From Measuring Point to Made-to-Order Instrument",
+        "heading_size": "h2",
+        "show_numbering": true,
+        "columns": "4",
+        "theme": "alt",
+        "hide_number_underscore": true
+      },
+      "blocks": {
+        "item_1": {
+          "type": "content-block",
+          "settings": {
+            "image_type": "logo",
+            "heading": "Describe the Measuring Point",
+            "content": "<p>Medium, pressure and temperature, connection, cleaning and hazardous-area requirements.</p>",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "item_2": {
+          "type": "content-block",
+          "settings": {
+            "image_type": "logo",
+            "heading": "Configure Every Component",
+            "content": "<p>Paquin engineers help select the diaphragm, fill fluid, materials, connection and output.</p>",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "item_3": {
+          "type": "content-block",
+          "settings": {
+            "image_type": "logo",
+            "heading": "Built and Documented",
+            "content": "<p>Built to order, with material and calibration certificates where required.</p>",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "item_4": {
+          "type": "content-block",
+          "settings": {
+            "image_type": "logo",
+            "heading": "One Contact, Quote to Support",
+            "content": "<p>Quotes, documentation and support handled by the Paquin team.</p>",
+            "link_text": "",
+            "link_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4"
+      ]
+    },
+    "partner-cta": {
+      "type": "hero-inline",
+      "settings": {
+        "heading": "Talk to a Paquin Engineer About Your Measuring Point",
+        "content": "<p>Describe your medium, process conditions and connection, and we will help specify the Labom-based instrument for that measuring point, whether you need a single instrument or a matched set.</p>",
+        "cta_primary_text": "Contact our team",
+        "cta_primary_url": "shopify://pages/contact",
+        "cta_secondary_text": "View all Labom-based products",
+        "cta_secondary_url": "/collections/all/labom",
+        "image": "shopify://shop_images/asset__hero-inline--about.jpg"
+      }
+    },
+    "specialty-technologies": {
+      "type": "technology-tabs",
+      "settings": {
+        "heading_small": "Specialty Technologies",
+        "heading_large": "Specialty Designs for Measuring Points Standard Instruments Cannot Handle",
+        "heading_size": "h2",
+        "intro": "Problem-solving designs from Labom. Select one to see how it works.",
+        "show_numbering": true,
+        "columns": "3",
+        "layout": "cards",
+        "open_text": "See how it works",
+        "close_text": "Close",
+        "theme": "alt",
+        "card_images": true,
+        "product_photo_fallback": true,
+        "video_label": "Watch video"
+      },
+      "blocks": {
+        "specialty_1": {
+          "type": "tab",
+          "settings": {
+            "label": "Clamp-On Temperature",
+            "summary": "A patented Pt100 sensor that measures through the pipe wall: no thermowell, no welding and no opening in the line.",
+            "anchor": "clamp-on",
+            "heading": "Non-Invasive Temperature Measurement With Clamp-On Technology",
+            "subheading": "How it works",
+            "content": "<p>The patented GA261 clamps to the outside of the pipe and measures the pipe-wall temperature. Nothing enters the process: no thermowell, no welding and no extra surface to clean.</p><ul><li><strong>Fits existing pipe</strong> from 4 to 300 mm, with no welding</li><li><strong>Built-in thermal isolation,</strong> so no extra insulation is needed</li><li><strong>Replaceable insert</strong> that can be recalibrated without a new installation</li></ul>",
+            "content_more": "",
+            "specs_heading": "Key figures",
+            "specs": "Pipe diameter | 4 to 300 mm\nTemperature range | -40 °F to 302 °F (-40 °C to 150 °C)\nOutputs | Pt100, 4–20 mA, IO-Link\nApprovals | ATEX, SIL2",
+            "products_heading": "Paquin products",
+            "products": [
+              "ga261-non-invasive-clamp-on-resistance-thermometer-pt100-for-pipe-temperature-measurement",
+              "type-series-ga2200-resistance-thermometer-pt100-non-invasive-for-measuring-the-temperature-of-pipe-walls",
+              "fu-pipe-clip-on-mechanical-temperature-switch-integrated-visual-gauge"
+            ],
+            "video_url": "https://www.youtube.com/watch?v=5FuB0EinHdA",
+            "media_caption": "Labom clamp-on temperature measurement (1 min)"
+          }
+        },
+        "specialty_2": {
+          "type": "tab",
+          "settings": {
+            "label": "REconnect Quick Coupling",
+            "summary": "Remove, replace or calibrate the instrument on a diaphragm seal system without opening the process or losing fill fluid.",
+            "anchor": "reconnect",
+            "heading": "Service the Instrument Without Opening the Process",
+            "subheading": "The problem it solves",
+            "content": "<p>Servicing the instrument on a diaphragm seal normally means opening the process. The REconnect coupling sits between instrument and seal, so the instrument can be removed and refitted without leaks, fill-fluid loss or air entry.</p><ul><li><strong>Process stays closed</strong> during replacement or calibration</li><li><strong>Back online</strong> immediately</li><li><strong>Silicone-free and vacuum-proof,</strong> autoclavable on request</li></ul>",
+            "content_more": "",
+            "specs_heading": "Key figures",
+            "specs": "Function | Separates and reconnects seal systems\nFill fluid | No loss, no air entry\nProperties | Silicone-free, vacuum-proof",
+            "products_heading": "Paquin products",
+            "products": [
+              "dl3-dl4-sanitary-tri-clamp",
+              "da810-diaphragm-seal-for-low-pressure-applications",
+              "db-flanged-diaphragm-seal-with-extension",
+              "dd4200-saddle-flange-for-welding-into-pipes"
+            ],
+            "video_url": "https://www.youtube.com/watch?v=zpyW4svyS6k",
+            "media_caption": "The REconnect quick coupling (1.5 min)"
+          }
+        },
+        "specialty_3": {
+          "type": "tab",
+          "settings": {
+            "label": "Inline & Piggable Sensing",
+            "summary": "Sensors built into a pipe section with no change in cross-section: dead-zone free, CIP-cleanable and piggable.",
+            "anchor": "inline",
+            "heading": "Measuring Inside the Line Without Getting in the Way",
+            "subheading": "Inline design",
+            "content": "<p>Inline instruments are built into a short pipe section that matches the line: no change in cross-section, nothing for product to collect on and nothing to stop a pig.</p><ul><li><strong>GA2200:</strong> EHEDG-certified inline Pt100, -4 °F to 392 °F (-20 °C to 200 °C)</li><li><strong>FS:</strong> piggable, CIP-cleanable thermometer for 1\" to 2\" lines</li></ul>",
+            "content_more": "",
+            "specs_heading": "Key figures",
+            "specs": "Cross-section | Unchanged, dead-zone free\nCleaning | CIP; FS is piggable\nCertification | EHEDG (GA2200)",
+            "products_heading": "Paquin products",
+            "products": [
+              "type-series-ga2200-resistance-thermometer-pt100-non-invasive-for-measuring-the-temperature-of-pipe-walls",
+              "fs-in-line-pipe-mechanical-temperature-gauge"
+            ]
+          }
+        },
+        "specialty_4": {
+          "type": "tab",
+          "settings": {
+            "label": "All-Plastic Diaphragm Seal",
+            "summary": "A diaphragm seal with no metal parts, for media that attack stainless steel and special alloys.",
+            "anchor": "all-plastic",
+            "heading": "When No Metal Can Touch the Medium",
+            "subheading": "Chemical resistance",
+            "content": "<p>The DD8040 has no metal parts at all, for media that attack stainless steel and special alloys in wastewater, semiconductor and chemical plants.</p><ul><li><strong>Body</strong> in PVC-U, PP or PVDF</li><li><strong>Diaphragm</strong> in PTFE-coated EPDM</li><li><strong>Works with</strong> pressure gauges and transmitters</li></ul>",
+            "content_more": "",
+            "specs_heading": "Key figures",
+            "specs": "Body | PVC-U, PP or PVDF\nDiaphragm | PTFE-coated EPDM\nPressure rating | PN 10 (145 psi) at 68 °F (20 °C)",
+            "products_heading": "Paquin products",
+            "products": [
+              "dd8040-all-plastic-diaphragm-seal"
+            ]
+          }
+        },
+        "specialty_5": {
+          "type": "tab",
+          "settings": {
+            "label": "Saddle Flanges & Extended Diaphragms",
+            "summary": "Seals welded straight onto pipelines or extended through nozzles to sit flush with the process.",
+            "anchor": "process-adaption",
+            "heading": "Fitting the Seal to the Process, Not the Process to the Seal",
+            "subheading": "Process adaption",
+            "content": "<p>Instead of fitting a standard flange, Labom adapts the seal to the installation so the diaphragm sits flush with the process, where product could otherwise collect.</p><ul><li><strong>Saddle flange (DD4200)</strong> welded onto pipes from 1.5\" to 6\"</li><li><strong>Extended diaphragm (DB)</strong> from 50 to 200 mm, custom lengths on request</li><li><strong>Threaded flush seals (DE1)</strong> rated up to 5,800 psi</li></ul>",
+            "content_more": "",
+            "specs_heading": "Key figures",
+            "specs": "Saddle flange sizes | DN 32–200 (1.5\"–6\")\nExtension lengths | 50–200 mm; custom on request\nThreaded seals | Up to PN 400 (5,800 psi)",
+            "products_heading": "Paquin products",
+            "products": [
+              "dd4200-saddle-flange-for-welding-into-pipes",
+              "db-flanged-diaphragm-seal-with-extension",
+              "de1-flush-mount-threaded-diaphragm-seal"
+            ]
+          }
+        },
+        "specialty_6": {
+          "type": "tab",
+          "settings": {
+            "label": "Gauge With Integrated Transmitter",
+            "summary": "A Bourdon tube gauge with a wear-free rotation sensor: a local reading and a 4–20 mA signal from one instrument.",
+            "anchor": "gauge-transmitter",
+            "heading": "A Local Reading and a Control Signal From One Instrument",
+            "subheading": "Hybrid measurement",
+            "content": "<p>The CK5 is a Bourdon tube gauge with a built-in, non-contact rotation sensor: a dial operators can read without power and a signal for the control system, from one process connection.</p><ul><li><strong>Outputs:</strong> 4–20 mA or 0–10 V</li><li><strong>Wear-free</strong> sensing, with no contact with the movement</li><li><strong>Up to 14,500 psi,</strong> class 1.0, ATEX and UKEX</li></ul>",
+            "content_more": "",
+            "specs_heading": "Key figures",
+            "specs": "Outputs | 4–20 mA, 0–10 V\nRange | -14.5 to 14,500 psi (-1 to 1,000 bar)\nAccuracy | Class 1.0 per EN 837-1",
+            "products_heading": "Paquin products",
+            "products": [
+              "ck5-ns-100-160-mechanical-gauge-integrated-pressure-transmitter",
+              "br42-bourdon-tube-visual-pressure-gauge-integrated-mechanical-vacuum-low-medium-high-pressure-switch-diaphragm-seal"
+            ]
+          }
+        }
+      },
+      "block_order": [
+        "specialty_1",
+        "specialty_2",
+        "specialty_3",
+        "specialty_4",
+        "specialty_5",
+        "specialty_6"
+      ]
+    },
+    "see-it-in-action": {
+      "type": "technology-media",
+      "settings": {
+        "heading_small": "See It in Action",
+        "heading_large": "Labom Technology on Film",
+        "heading_size": "h2",
+        "intro": "Short films from Labom on how its specialty designs work in the process.",
+        "list_heading": "More videos",
+        "playing_text": "Selected",
+        "photo_columns": "4",
+        "theme": "dark"
+      },
+      "blocks": {
+        "video_1": {
+          "type": "video",
+          "settings": {
+            "video_url": "https://www.youtube.com/watch?v=29rqGC0hTWE",
+            "title": "Surface Temperature Measurement with Clamp-On Technology",
+            "description": "How the clamp-on thermometer measures process temperature from the outside of the pipe, without opening the process.",
+            "meta": "Clamp-on · 7:19"
+          }
+        },
+        "video_2": {
+          "type": "video",
+          "settings": {
+            "video_url": "https://www.youtube.com/watch?v=OfMh0T0ZCDU",
+            "title": "Inside Labom",
+            "description": "Labom's corporate film: the family-run company in Hude, Germany, and how its instruments are engineered and built.",
+            "meta": "Company · 4:44"
+          }
+        },
+        "video_3": {
+          "type": "video",
+          "settings": {
+            "video_url": "https://www.youtube.com/watch?v=zpyW4svyS6k",
+            "title": "REconnect Quick Coupling",
+            "description": "Separating a transmitter from its diaphragm seal without opening the filled system.",
+            "meta": "REconnect · 1:33"
+          }
+        },
+        "video_4": {
+          "type": "video",
+          "settings": {
+            "video_url": "https://www.youtube.com/watch?v=XileMJrF8yU",
+            "title": "How Diaphragm Seals Work",
+            "description": "How a diaphragm seal keeps the medium away from the measuring element.",
+            "meta": "Diaphragm seals · 1:04"
+          }
+        },
+        "video_5": {
+          "type": "video",
+          "settings": {
+            "video_url": "https://www.youtube.com/watch?v=tJSrE1AFhro",
+            "title": "In-Process Calibration",
+            "description": "Checking instruments without removing them from the process.",
+            "meta": "Calibration · 1:07"
+          }
+        },
+        "video_6": {
+          "type": "video",
+          "settings": {
+            "video_url": "https://www.youtube.com/watch?v=DNITtV6V3bM",
+            "title": "Unboxing ASEPTconnect",
+            "description": "A closer look at Labom's aseptic process connection for hygienic lines.",
+            "meta": "Hygienic · 4:18"
+          }
+        },
+        "photo_1": {
+          "type": "photo",
+          "settings": {
+            "product": "ga261-non-invasive-clamp-on-resistance-thermometer-pt100-for-pipe-temperature-measurement",
+            "fit": "contain",
+            "caption": "GA261 clamp-on resistance thermometer"
+          }
+        },
+        "photo_2": {
+          "type": "photo",
+          "settings": {
+            "product": "dl3-dl4-sanitary-tri-clamp",
+            "fit": "contain",
+            "caption": "DL3/DL4 sanitary diaphragm seal"
+          }
+        },
+        "photo_3": {
+          "type": "photo",
+          "settings": {
+            "product": "ca1600-hydrogen-pressure-transmitter",
+            "fit": "contain",
+            "caption": "CA1600 hydrogen pressure transmitter"
+          }
+        },
+        "photo_4": {
+          "type": "photo",
+          "settings": {
+            "product": "cv3300-heavy-duty-differential-pressure-transmitter",
+            "fit": "contain",
+            "caption": "CV3300 differential pressure transmitter"
+          }
+        }
+      },
+      "block_order": [
+        "video_1",
+        "video_2",
+        "video_3",
+        "video_4",
+        "video_5",
+        "video_6",
+        "photo_1",
+        "photo_2",
+        "photo_3",
+        "photo_4"
+      ]
+    }
+  },
+  "order": [
+    "partner-hero",
+    "partner-intro",
+    "specialty-technologies",
+    "technology-overview",
+    "see-it-in-action",
+    "paquin-adds",
+    "partner-cta"
+  ]
+}

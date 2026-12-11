@@ -33,7 +33,7 @@
                 {% endif %}
                 {% comment %} Content {% endcomment %}
 		        {% if section_content != blank %}
-			        <div class="section__content">{{ section_content | richtext }}</div>
+			        <div class="section__content">{{ section_content}}</div>
 		        {% endif %}
                 {% comment %} Link {% endcomment %}
                 {% if section_link_text != blank and section_link_url != blank %}
@@ -42,6 +42,10 @@
             </div>
             {% comment %} Jump Links {% endcomment %}
             {% if section_show_jump_links %}
+                {% comment %} The menu text is light grey for the dark band; keep the open list readable (dark text on white). {% endcomment %}
+                <style>
+                    .section--hero-internal select#navigation--jump-links option { color: #212224; background-color: #FFFFFF; }
+                </style>
                 <div class="section__wrap--navigation-internal">
                     <p class="navigation__label">Jump to section:</p>
                     <select id="navigation--jump-links">

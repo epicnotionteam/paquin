@@ -1,0 +1,354 @@
+{%- comment -%}
+  Technology media: a video player with a playlist, plus an optional row of photos.
+  First use: the Labom technology partner page (templates/page.technology-partner.json).
+
+  - The first video is shown in the large player. Selecting a video in the list plays it there.
+  - Videos load from YouTube/Vimeo only when played (cover image until then, no tracking on page load).
+  - Photo blocks appear as a row of captioned images below the player.
+{%- endcomment -%}
+
+{%- liquid
+  assign sid = section.id
+  assign theme = section.settings.theme
+  assign videos = section.blocks | where: 'type', 'video'
+  assign photos = section.blocks | where: 'type', 'photo'
+  assign featured = videos | first
+-%}
+
+{% style %}
+  #shopify-section-{{ sid }} .tech-media-s__intro { margin: 0 0 32px; max-width: 640px; font-size: 17px; line-height: 25px; }
+  #shopify-section-{{ sid }} .tech-media-s__layout { display: grid; grid-template-columns: 1fr; gap: 24px; }
+  #shopify-section-{{ sid }} .tech-media-s__frame {
+    position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #212224;
+  }
+  #shopify-section-{{ sid }} .tech-media-s__frame img,
+  #shopify-section-{{ sid }} .tech-media-s__frame iframe {
+    position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover;
+  }
+  #shopify-section-{{ sid }} .tech-media-s__play {
+    position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0;
+    background: #212224; color: #FFFFFF; cursor: pointer;
+  }
+  #shopify-section-{{ sid }} .tech-media-s__play img { transition: transform .4s ease-out, opacity .2s ease-out; }
+  #shopify-section-{{ sid }} .tech-media-s__play:hover img { transform: scale(1.02); opacity: .85; }
+  #shopify-section-{{ sid }} .tech-media-s__play:focus-visible { outline: 3px solid #0F7F92; outline-offset: 3px; }
+  #shopify-section-{{ sid }} .tech-media-s__icon {
+    position: absolute; left: 50%; top: 50%; width: 88px; height: 88px; margin: -44px 0 0 -44px;
+    border-radius: 50%; background: #0F7F92; box-shadow: 0 4px 20px rgba(0,0,0,.3); transition: transform .2s ease-out;
+  }
+  #shopify-section-{{ sid }} .tech-media-s__icon::after {
+    content: ""; position: absolute; left: 35px; top: 28px;
+    border-style: solid; border-width: 16px 0 16px 26px; border-color: transparent transparent transparent #FFFFFF;
+  }
+  #shopify-section-{{ sid }} .tech-media-s__play:hover .tech-media-s__icon { transform: scale(1.08); }
+  #shopify-section-{{ sid }} .tech-media-s__now { margin-top: 16px; }
+  #shopify-section-{{ sid }} .tech-media-s__now-title { margin: 0; font-size: 22px; line-height: 1.3; }
+  #shopify-section-{{ sid }} .tech-media-s__external { display: inline-block; margin-top: 10px; font-size: 14px; font-weight: 600; color: #4FB8C9; }
+  #shopify-section-{{ sid }} .theme--base .tech-media-s__external,
+  #shopify-section-{{ sid }} .theme--alt .tech-media-s__external { color: #0F7F92; }
+  #shopify-section-{{ sid }} .tech-media-s__now-text { margin: 6px 0 0; font-size: 15px; line-height: 23px; opacity: .8; }
+
+  #shopify-section-{{ sid }} .tech-media-s__label {
+    margin: 0 0 12px;
+    font-family: antarctican-mono, ui-monospace, monospace; font-size: 14px; line-height: 22px;
+    letter-spacing: .4px; font-weight: 600; text-transform: uppercase;
+  }
+  #shopify-section-{{ sid }} .tech-media-s__list { margin: 0; padding: 0; list-style: none; }
+  #shopify-section-{{ sid }} .tech-media-s__list li { margin: 0; padding: 0; }
+  #shopify-section-{{ sid }} .tech-media-s__list li::before { content: none; }
+  #shopify-section-{{ sid }} .tech-media-s__item {
+    display: grid; grid-template-columns: 128px 1fr; gap: 16px; align-items: center;
+    width: 100%; margin: 0; padding: 12px; border: 0; border-top: 1px solid rgba(214,219,221,.35);
+    background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
+    transition: background-color .15s ease-out;
+  }
+  #shopify-section-{{ sid }} .tech-media-s__list li:last-child .tech-media-s__item { border-bottom: 1px solid rgba(214,219,221,.35); }
+  #shopify-section-{{ sid }} .tech-media-s__item:hover { background: rgba(255,255,255,.06); }
+  #shopify-section-{{ sid }} .tech-media-s__item:focus-visible { outline: 2px solid #0F7F92; outline-offset: -2px; }
+  #shopify-section-{{ sid }} .tech-media-s__item[aria-current="true"] { background: rgba(255,255,255,.08); box-shadow: inset 3px 0 0 #0F7F92; }
+  #shopify-section-{{ sid }} .tech-media-s__thumb { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #212224; }
+  #shopify-section-{{ sid }} .tech-media-s__thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #shopify-section-{{ sid }} .tech-media-s__thumb::after {
+    content: ""; position: absolute; left: 50%; top: 50%; margin: -8px 0 0 -5px;
+    border-style: solid; border-width: 8px 0 8px 13px; border-color: transparent transparent transparent #FFFFFF;
+    filter: drop-shadow(0 1px 3px rgba(0,0,0,.6));
+  }
+  #shopify-section-{{ sid }} .tech-media-s__item-title { display: block; font-size: 15px; line-height: 1.35; font-weight: 600; }
+  #shopify-section-{{ sid }} .tech-media-s__item-meta { display: block; margin-top: 4px; font-size: 13px; line-height: 1.35; opacity: .7; }
+  #shopify-section-{{ sid }} .tech-media-s__item[aria-current="true"] .tech-media-s__item-meta::before { content: "{{ section.settings.playing_text | escape }} · "; color: #4FB8C9; opacity: 1; }
+
+  #shopify-section-{{ sid }} .tech-media-s__photos {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 40px 0 0; padding: 0; list-style: none;
+  }
+  #shopify-section-{{ sid }} .tech-media-s__photos li { margin: 0; padding: 0; }
+  #shopify-section-{{ sid }} .tech-media-s__photos li::before { content: none; }
+  #shopify-section-{{ sid }} .tech-media-s__photo { margin: 0; }
+  #shopify-section-{{ sid }} .tech-media-s__photo-img { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #FFFFFF; }
+  #shopify-section-{{ sid }} .tech-media-s__photo-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #shopify-section-{{ sid }} .tech-media-s__photo--contain .tech-media-s__photo-img img { object-fit: contain; padding: 16px; }
+  #shopify-section-{{ sid }} .tech-media-s__photo figcaption { margin-top: 8px; font-size: 13px; line-height: 1.4; opacity: .75; }
+  #shopify-section-{{ sid }} .tech-media-s__photo-link { display: block; color: inherit; text-decoration: none; }
+  #shopify-section-{{ sid }} .tech-media-s__photo-img img { transition: transform .4s ease-out; }
+  #shopify-section-{{ sid }} .tech-media-s__photo-link:hover .tech-media-s__photo-img img { transform: scale(1.04); }
+  #shopify-section-{{ sid }} .tech-media-s__photo-link:hover figcaption,
+  #shopify-section-{{ sid }} .tech-media-s__photo-link:focus-visible figcaption { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
+  #shopify-section-{{ sid }} .tech-media-s__photo-link:focus-visible { outline: 2px solid #0F7F92; outline-offset: 4px; }
+  #shopify-section-{{ sid }} .tech-media-s__photo-arrow { display: inline-block; margin-left: 6px; transition: transform .15s ease-out; }
+  #shopify-section-{{ sid }} .tech-media-s__photo-link:hover .tech-media-s__photo-arrow { transform: translateX(3px); }
+
+  /* Light backgrounds: darker lines and text */
+  #shopify-section-{{ sid }} .theme--base .tech-media-s__item,
+  #shopify-section-{{ sid }} .theme--alt .tech-media-s__item { border-color: #D6DBDD; }
+  #shopify-section-{{ sid }} .theme--base .tech-media-s__item:hover,
+  #shopify-section-{{ sid }} .theme--alt .tech-media-s__item:hover,
+  #shopify-section-{{ sid }} .theme--base .tech-media-s__item[aria-current="true"],
+  #shopify-section-{{ sid }} .theme--alt .tech-media-s__item[aria-current="true"] { background: rgba(15,127,146,.06); }
+  #shopify-section-{{ sid }} .theme--base .tech-media-s__item[aria-current="true"] .tech-media-s__item-meta::before,
+  #shopify-section-{{ sid }} .theme--alt .tech-media-s__item[aria-current="true"] .tech-media-s__item-meta::before { color: #0F7F92; }
+
+  @media (min-width: 48em) {
+    #shopify-section-{{ sid }} .tech-media-s__photos { grid-template-columns: repeat({{ section.settings.photo_columns }}, 1fr); gap: 24px; }
+  }
+  @media (min-width: 64em) {
+    #shopify-section-{{ sid }} .tech-media-s__layout--list { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+    #shopify-section-{{ sid }} .tech-media-s__list { max-height: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #shopify-section-{{ sid }} .tech-media-s__play img,
+    #shopify-section-{{ sid }} .tech-media-s__icon { transition: none; }
+  }
+{% endstyle %}
+
+<section class="section--content-blocks section--tech-media theme--{{ theme }} wrap--container" data-tech-media>
+  <div class="section__grid wrap--max push--center">
+    {%- if section.settings.heading_small != blank -%}
+      <div class="container--heading-small section__primary-heading">
+        <h2 class="section__heading--small">{{ section.settings.heading_small | escape }}</h2>
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.heading_large != blank -%}
+      <div class="container--heading-large">
+        <h3 class="section__heading--large {{ section.settings.heading_size }}">{{ section.settings.heading_large | escape }}</h3>
+      </div>
+    {%- endif -%}
+
+    <div class="container--feed">
+      {%- if section.settings.intro != blank -%}
+        <p class="tech-media-s__intro">{{ section.settings.intro | escape }}</p>
+      {%- endif -%}
+
+      {%- if featured -%}
+        <div class="tech-media-s__layout{% if videos.size > 1 %} tech-media-s__layout--list{% endif %}">
+          <div class="tech-media-s__player">
+            <div class="tech-media-s__frame" data-tech-media-frame>
+              {%- comment -%} Filled with the selected video's cover by the script; this is the first video's cover. {%- endcomment -%}
+              <button type="button" class="tech-media-s__play" data-tech-media-play aria-label="Play video: {{ featured.settings.title | escape }}">
+                {%- if featured.settings.cover != blank -%}
+                  {{ featured.settings.cover | image_url: width: 1600 | image_tag: alt: '', loading: 'lazy', widths: '800, 1200, 1600', sizes: '(min-width: 64em) 60vw, 100vw' }}
+                {%- elsif featured.settings.video_url.type == 'youtube' -%}
+                  <img src="https://i.ytimg.com/vi/{{ featured.settings.video_url.id }}/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720" onerror="this.onerror=null;this.src=this.src.replace('maxresdefault','hqdefault')">
+                {%- endif -%}
+                <span class="tech-media-s__icon"></span>
+              </button>
+            </div>
+            <div class="tech-media-s__now">
+              <h4 class="tech-media-s__now-title" data-tech-media-title>{{ featured.settings.title | escape }}</h4>
+              <p class="tech-media-s__now-text" data-tech-media-text{% if featured.settings.description == blank %} hidden{% endif %}>{{ featured.settings.description | escape }}</p>
+              <a class="tech-media-s__external" data-tech-media-external href="{%- if featured.settings.video_url.type == 'vimeo' -%}https://vimeo.com/{{ featured.settings.video_url.id }}{%- else -%}https://www.youtube.com/watch?v={{ featured.settings.video_url.id }}{%- endif -%}" target="_blank" rel="noopener">{{ section.settings.external_text | default: 'Watch on YouTube' | escape }}<span class="visually-hidden"> (opens in a new tab)</span></a>
+            </div>
+          </div>
+
+          {%- if videos.size > 1 -%}
+            <div class="tech-media-s__playlist">
+              {%- if section.settings.list_heading != blank -%}
+                <p class="tech-media-s__label">{{ section.settings.list_heading | escape }}</p>
+              {%- endif -%}
+              <ul class="tech-media-s__list">
+                {%- for block in videos -%}
+                  {%- liquid
+                    assign v = block.settings.video_url
+                    if block.settings.cover != blank
+                      assign cover_src = block.settings.cover | image_url: width: 1600
+                      assign thumb_src = block.settings.cover | image_url: width: 320
+                    elsif v.type == 'youtube'
+                      assign cover_src = 'https://i.ytimg.com/vi/' | append: v.id | append: '/hqdefault.jpg'
+                      assign thumb_src = 'https://i.ytimg.com/vi/' | append: v.id | append: '/mqdefault.jpg'
+                    else
+                      assign cover_src = ''
+                      assign thumb_src = ''
+                    endif
+                  -%}
+                  <li {{ block.shopify_attributes }}>
+                    <button
+                      type="button"
+                      class="tech-media-s__item"
+                      data-tech-media-item
+                      data-type="{{ v.type }}"
+                      data-id="{{ v.id }}"
+                      data-title="{{ block.settings.title | escape }}"
+                      data-text="{{ block.settings.description | escape }}"
+                      data-cover="{{ cover_src }}"
+                      {% if forloop.first %}aria-current="true"{% endif %}
+                    >
+                      <span class="tech-media-s__thumb">
+                        {%- if thumb_src != blank -%}<img src="{{ thumb_src }}" alt="" loading="lazy" width="320" height="180">{%- endif -%}
+                      </span>
+                      <span>
+                        <span class="tech-media-s__item-title">{{ block.settings.title | escape }}</span>
+                        {%- if block.settings.meta != blank -%}
+                          <span class="tech-media-s__item-meta">{{ block.settings.meta | escape }}</span>
+                        {%- endif -%}
+                      </span>
+                    </button>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- if photos.size > 0 -%}
+        <ul class="tech-media-s__photos">
+          {%- for block in photos -%}
+            {%- liquid
+              assign img = block.settings.image
+              assign contain = false
+              if img == blank and block.settings.product != blank
+                assign img = block.settings.product.featured_image
+                assign contain = true
+              endif
+              if block.settings.fit == 'contain'
+                assign contain = true
+              endif
+              comment
+                Link: the chosen link, otherwise the chosen product's page.
+              endcomment
+              assign photo_link = block.settings.link
+              if photo_link == blank and block.settings.product != blank
+                assign photo_link = block.settings.product.url
+              endif
+            -%}
+            {%- if img != blank -%}
+              <li {{ block.shopify_attributes }}>
+                {%- if photo_link != blank -%}<a class="tech-media-s__photo-link" href="{{ photo_link }}">{%- endif -%}
+                <figure class="tech-media-s__photo{% if contain %} tech-media-s__photo--contain{% endif %}">
+                  <div class="tech-media-s__photo-img">
+                    {%- assign photo_alt = img.alt | default: block.settings.caption -%}
+                    {{ img | image_url: width: 900 | image_tag: alt: photo_alt, loading: 'lazy', widths: '400, 600, 900', sizes: '(min-width: 48em) 25vw, 50vw' }}
+                  </div>
+                  {%- if block.settings.caption != blank -%}
+                    <figcaption>{{ block.settings.caption | escape }}{% if photo_link != blank %}<span class="tech-media-s__photo-arrow" aria-hidden="true">→</span>{% endif %}</figcaption>
+                  {%- endif -%}
+                </figure>
+                {%- if photo_link != blank -%}</a>{%- endif -%}
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{%- if featured -%}
+<script>
+  (function () {
+    var root = document.querySelector('#shopify-section-{{ sid }} [data-tech-media]');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = 'true';
+
+    var frame = root.querySelector('[data-tech-media-frame]');
+    var titleEl = root.querySelector('[data-tech-media-title]');
+    var textEl = root.querySelector('[data-tech-media-text]');
+    var externalEl = root.querySelector('[data-tech-media-external]');
+    var items = Array.prototype.slice.call(root.querySelectorAll('[data-tech-media-item]'));
+    var current = {
+      type: {{ featured.settings.video_url.type | json }},
+      id: {{ featured.settings.video_url.id | json }},
+      title: {{ featured.settings.title | json }}
+    };
+
+    function embed(video) {
+      var id = encodeURIComponent(video.id);
+      var src = video.type === 'vimeo'
+        ? 'https://player.vimeo.com/video/' + id + '?autoplay=1&dnt=1'
+        : 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1';
+      var iframe = document.createElement('iframe');
+      iframe.src = src;
+      iframe.title = video.title || 'Video';
+      iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      iframe.allowFullscreen = true;
+      // YouTube refuses to play embeds that arrive without a referrer (error 153).
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.innerHTML = '';
+      frame.appendChild(iframe);
+    }
+
+    frame.addEventListener('click', function (event) {
+      if (event.target.closest('[data-tech-media-play]')) embed(current);
+    });
+
+    items.forEach(function (item) {
+      item.addEventListener('click', function () {
+        current = { type: item.getAttribute('data-type'), id: item.getAttribute('data-id'), title: item.getAttribute('data-title') };
+        items.forEach(function (i) { i.removeAttribute('aria-current'); });
+        item.setAttribute('aria-current', 'true');
+        titleEl.textContent = current.title;
+        var text = item.getAttribute('data-text');
+        textEl.textContent = text;
+        textEl.hidden = !text;
+        if (externalEl) externalEl.href = current.type === 'vimeo' ? 'https://vimeo.com/' + current.id : 'https://www.youtube.com/watch?v=' + current.id;
+        embed(current);
+        // On narrow screens the player is above the list: bring it into view without jumping.
+        var top = frame.getBoundingClientRect().top;
+        if (top < 0) frame.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    });
+  })();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Technology media",
+  "class": "technology-media",
+  "settings": [
+    { "type": "text", "id": "heading_small", "label": "Small heading", "default": "See It in Action", "info": "Also used as the entry in the header's \"Jump to section\" menu." },
+    { "type": "text", "id": "heading_large", "label": "Large heading" },
+    { "type": "select", "id": "heading_size", "label": "Large heading size", "default": "h2", "options": [ { "value": "h1", "label": "H1" }, { "value": "h2", "label": "H2" } ] },
+    { "type": "text", "id": "intro", "label": "Intro line" },
+    { "type": "text", "id": "list_heading", "label": "Video list heading", "default": "More videos" },
+    { "type": "text", "id": "playing_text", "label": "Now playing label", "default": "Selected" },
+    { "type": "text", "id": "external_text", "label": "Link to the video site", "default": "Watch on YouTube" },
+    { "type": "select", "id": "photo_columns", "label": "Photos per row (desktop)", "default": "4", "options": [ { "value": "3", "label": "3" }, { "value": "4", "label": "4" } ] },
+    { "type": "select", "id": "theme", "label": "Background", "default": "dark", "options": [ { "value": "base", "label": "White" }, { "value": "alt", "label": "Light grey" }, { "value": "dark", "label": "Dark" } ] }
+  ],
+  "blocks": [
+    {
+      "type": "video",
+      "name": "Video",
+      "settings": [
+        { "type": "video_url", "id": "video_url", "label": "Video", "accept": ["youtube", "vimeo"] },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "description", "label": "Description", "info": "Shown under the player." },
+        { "type": "text", "id": "meta", "label": "Small line in the list", "info": "e.g. \"Clamp-on · 2 min\"" },
+        { "type": "image_picker", "id": "cover", "label": "Cover image", "info": "Optional. YouTube videos use their own thumbnail." }
+      ]
+    },
+    {
+      "type": "photo",
+      "name": "Photo",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "product", "id": "product", "label": "Or use a product's photo", "info": "Used when no image is chosen." },
+        { "type": "select", "id": "fit", "label": "Fit", "default": "cover", "options": [ { "value": "cover", "label": "Fill the frame" }, { "value": "contain", "label": "Show the whole image" } ] },
+        { "type": "text", "id": "caption", "label": "Caption" },
+        { "type": "url", "id": "link", "label": "Link", "info": "Optional. Defaults to the chosen product's page." }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Technology media" } ]
+}
+{% endschema %}

@@ -1,0 +1,319 @@
+{%- comment -%}
+  Technology deep dive: one technology topic explained in depth (first use: the Labom
+  technology partner page, templates/page.technology-partner.json).
+
+  Uses the same markup and styles as the "Content [Offset]" section (section--content-offset):
+  small mono label, large heading, side label, body text. The right-hand column, where
+  Content [Offset] shows an image, holds:
+  - Key figures: "Spec" blocks (label + value), shown as a specification list.
+  - Products: the products that use this technology, linked to their product pages.
+
+  The small label also feeds the "Jump to section" menu in the page header (Hero [Internal]).
+{%- endcomment -%}
+
+{%- liquid
+  assign theme = section.settings.theme
+  assign spec_count = 0
+  for block in section.blocks
+    if block.type == 'spec'
+      assign spec_count = spec_count | plus: 1
+    endif
+  endfor
+  assign products = section.settings.products
+  assign spec_style = section.settings.spec_style | default: 'list'
+  assign quote = section.settings.quote
+  assign has_aside = false
+  if products != blank or quote != blank
+    assign has_aside = true
+  endif
+  if spec_count > 0 and spec_style == 'list'
+    assign has_aside = true
+  endif
+-%}
+
+{% style %}
+  @media (min-width: 64em) {
+    #shopify-section-{{ section.id }} .section--tech-detail .section__grid > .container--content {
+      grid-column: 3 / span 5;
+      grid-row: 3;
+    }
+    #shopify-section-{{ section.id }} .section--tech-detail .section__grid > .container--aside {
+      grid-column: 9 / span 4;
+      grid-row: 3;
+    }
+    #shopify-section-{{ section.id }} .section--tech-detail .section__grid > .container--heading-large {
+      grid-column: 1 / span 8;
+    }
+  }
+  #shopify-section-{{ section.id }} .section--tech-detail .section__content ul + p,
+  #shopify-section-{{ section.id }} .section--tech-detail .section__content ol + p { margin-top: 24px; }
+  #shopify-section-{{ section.id }} .tech-aside__label {
+    margin: 0 0 12px;
+    text-transform: uppercase;
+  }
+  #shopify-section-{{ section.id }} .tech-aside__group + .tech-aside__group { margin-top: 40px; }
+  #shopify-section-{{ section.id }} .tech-specs { margin: 0; }
+  #shopify-section-{{ section.id }} .tech-specs__row {
+    padding: 12px 0;
+    border-top: 1px solid rgba(0, 0, 0, .12);
+  }
+  #shopify-section-{{ section.id }} .tech-specs__row:last-child { border-bottom: 1px solid rgba(0, 0, 0, .12); }
+  #shopify-section-{{ section.id }} .tech-specs dt {
+    font-size: 13px;
+    line-height: 1.4;
+    opacity: .7;
+  }
+  #shopify-section-{{ section.id }} .tech-specs dd {
+    margin: 2px 0 0;
+    font-size: 17px;
+    line-height: 1.4;
+  }
+  #shopify-section-{{ section.id }} .tech-products { margin: 0; padding: 0; list-style: none; }
+  #shopify-section-{{ section.id }} .tech-products li { margin: 0; border-top: 1px solid rgba(0, 0, 0, .12); }
+  #shopify-section-{{ section.id }} .tech-products li:last-child { border-bottom: 1px solid rgba(0, 0, 0, .12); }
+  #shopify-section-{{ section.id }} .tech-products a {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 16px;
+    align-items: center;
+    padding: 10px 0;
+    color: inherit;
+    text-decoration: none;
+    font-size: 15px;
+    line-height: 1.35;
+  }
+  #shopify-section-{{ section.id }} .tech-products a:hover .tech-products__title,
+  #shopify-section-{{ section.id }} .tech-products a:focus-visible .tech-products__title { text-decoration: underline; }
+  #shopify-section-{{ section.id }} .tech-products img {
+    display: block;
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, .08);
+  }
+  #shopify-section-{{ section.id }} .theme--dark .tech-specs__row,
+  #shopify-section-{{ section.id }} .theme--dark .tech-products li { border-color: rgba(255, 255, 255, .2); }
+  /* Lead paragraph */
+  #shopify-section-{{ section.id }} .section--tech-lead .section__content > p:first-child {
+    font-size: 21px;
+    line-height: 1.45;
+  }
+  /* Pull quote */
+  #shopify-section-{{ section.id }} .tech-quote {
+    margin: 0;
+    padding: 4px 0 4px 24px;
+    border-left: 3px solid #0F7F92;
+  }
+  #shopify-section-{{ section.id }} .tech-quote p {
+    margin: 0;
+    font-family: "Paquin Sans Display", sans-serif;
+    font-size: 26px;
+    line-height: 1.3;
+    font-style: normal;
+    color: inherit;
+  }
+  #shopify-section-{{ section.id }} .tech-quote { color: inherit; font-style: normal; }
+  #shopify-section-{{ section.id }} .tech-quote footer {
+    margin-top: 16px;
+    font-family: antarctican-mono, ui-monospace, monospace;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: #66787F;
+  }
+  #shopify-section-{{ section.id }} .tech-aside__group + .tech-aside__group,
+  #shopify-section-{{ section.id }} .tech-quote + .tech-aside__group { margin-top: 40px; }
+  /* Key figures as large stats */
+  #shopify-section-{{ section.id }} .container--stats { grid-column: 1 / -1; }
+  #shopify-section-{{ section.id }} .tech-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px 24px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  #shopify-section-{{ section.id }} .tech-stat {
+    margin: 0;
+    padding: 20px 0 0;
+    border-top: 1px solid #D6DBDD;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  #shopify-section-{{ section.id }} .tech-stat__value { order: -1; margin: 0; }
+  #shopify-section-{{ section.id }} .tech-stat::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 40px;
+    height: 3px;
+    background: #0F7F92;
+  }
+  #shopify-section-{{ section.id }} .tech-stat__value {
+    display: block;
+    font-family: "Paquin Sans Display", sans-serif;
+    font-size: 40px;
+    line-height: 1.1;
+  }
+  #shopify-section-{{ section.id }} .tech-stat__label {
+    display: block;
+    margin-top: 8px;
+    font-size: 15px;
+    line-height: 1.4;
+    color: #66787F;
+  }
+  #shopify-section-{{ section.id }} .theme--dark .tech-stat { border-color: rgba(255, 255, 255, .2); }
+  #shopify-section-{{ section.id }} .theme--dark .tech-stat__label,
+  #shopify-section-{{ section.id }} .theme--dark .tech-quote footer { color: rgba(255, 255, 255, .7); }
+  @media (min-width: 64em) {
+    #shopify-section-{{ section.id }} .section--tech-detail .section__grid > .container--stats {
+      grid-column: 1 / -1;
+      grid-row: 4;
+      margin-top: 32px;
+    }
+    #shopify-section-{{ section.id }} .tech-stats {
+      grid-template-columns: repeat({{ spec_count | at_least: 1 | at_most: 6 }}, 1fr);
+      column-gap: 32px;
+    }
+    #shopify-section-{{ section.id }} .tech-stat__value { font-size: 56px; }
+    #shopify-section-{{ section.id }} .tech-quote p { font-size: 30px; }
+  }
+{% endstyle %}
+
+<section class="section--content-offset section--tech-detail{% if section.settings.lead_paragraph %} section--tech-lead{% endif %} theme--{{ theme }} wrap--container"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handleize }}"{% endif %}>
+  <div class="section__grid wrap--max push--center">
+    <div class="container--heading-small section__primary-heading">
+      <h2 class="section__heading--small">{{ section.settings.heading_small | escape }}</h2>
+    </div>
+
+    <div class="container--heading-large">
+      {%- if section.settings.heading_large != blank -%}
+        <h3 class="section__heading--large {{ section.settings.heading_size }}">{{ section.settings.heading_large | escape }}</h3>
+      {%- endif -%}
+    </div>
+
+    <div class="container--subheading">
+      {%- if section.settings.subheading != blank -%}
+        <p class="section__subheading">{{ section.settings.subheading | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="container--content">
+      <div class="section__content">
+        {{ section.settings.content }}
+        {{ section.settings.content_more }}
+      </div>
+    </div>
+
+    {%- if has_aside -%}
+      <div class="container--aside">
+        {%- if quote != blank -%}
+          <blockquote class="tech-quote">
+            <p>&ldquo;{{ quote | escape }}&rdquo;</p>
+            {%- if section.settings.quote_source != blank -%}
+              <footer>{{ section.settings.quote_source | escape }}</footer>
+            {%- endif -%}
+          </blockquote>
+        {%- endif -%}
+
+        {%- if spec_count > 0 and spec_style == 'list' -%}
+          <div class="tech-aside__group">
+            {%- if section.settings.specs_heading != blank -%}
+              <h4 class="section__heading--small tech-aside__label">{{ section.settings.specs_heading | escape }}</h4>
+            {%- endif -%}
+            <dl class="tech-specs">
+              {%- for block in section.blocks -%}
+                {%- if block.type == 'spec' -%}
+                  <div class="tech-specs__row" {{ block.shopify_attributes }}>
+                    <dt>{{ block.settings.label | escape }}</dt>
+                    <dd>{{ block.settings.value | escape }}</dd>
+                  </div>
+                {%- endif -%}
+              {%- endfor -%}
+            </dl>
+          </div>
+        {%- endif -%}
+
+        {%- if products != blank -%}
+          <div class="tech-aside__group">
+            {%- if section.settings.products_heading != blank -%}
+              <h4 class="section__heading--small tech-aside__label">{{ section.settings.products_heading | escape }}</h4>
+            {%- endif -%}
+            <ul class="tech-products">
+              {%- for product in products -%}
+                <li>
+                  <a href="{{ product.url }}">
+                    {%- if product.featured_image -%}
+                      {{ product.featured_image | image_url: width: 112, height: 112 | image_tag: alt: '', loading: 'lazy', width: 56, height: 56 }}
+                    {%- else -%}
+                      <span aria-hidden="true"></span>
+                    {%- endif -%}
+                    <span class="tech-products__title">{{ product.title | escape }}</span>
+                  </a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if spec_count > 0 and spec_style == 'stats' -%}
+      <div class="container--stats">
+        {%- if section.settings.specs_heading != blank -%}
+          <h4 class="visually-hidden">{{ section.settings.specs_heading | escape }}</h4>
+        {%- endif -%}
+        <dl class="tech-stats">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'spec' -%}
+              <div class="tech-stat" {{ block.shopify_attributes }}>
+                <dt class="tech-stat__label">{{ block.settings.label | escape }}</dt>
+                <dd class="tech-stat__value">{{ block.settings.value | escape }}</dd>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </dl>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Technology deep dive",
+  "class": "technology-deep-dive",
+  "settings": [
+    { "type": "text", "id": "heading_small", "label": "Small heading", "info": "Also used as the entry in the header's \"Jump to section\" menu." },
+    { "type": "text", "id": "heading_large", "label": "Large heading" },
+    { "type": "select", "id": "heading_size", "label": "Large heading size", "default": "h2", "options": [ { "value": "h1", "label": "H1" }, { "value": "h2", "label": "H2" } ] },
+    { "type": "text", "id": "subheading", "label": "Side label", "info": "Short label beside the text, e.g. \"How it works\"." },
+    { "type": "richtext", "id": "content", "label": "Text" },
+    { "type": "richtext", "id": "content_more", "label": "More text", "info": "Continues the text above. Use for long explanations." },
+    { "type": "checkbox", "id": "lead_paragraph", "label": "Larger first paragraph", "default": false },
+    { "type": "textarea", "id": "quote", "label": "Pull quote", "info": "Shown large beside the text." },
+    { "type": "text", "id": "quote_source", "label": "Quote source" },
+    { "type": "select", "id": "spec_style", "label": "Key figures style", "default": "list", "options": [ { "value": "list", "label": "List beside the text" }, { "value": "stats", "label": "Large figures in a row below" } ] },
+    { "type": "text", "id": "specs_heading", "label": "Key figures heading", "default": "Key figures" },
+    { "type": "text", "id": "products_heading", "label": "Products heading", "default": "Products" },
+    { "type": "product_list", "id": "products", "label": "Products", "limit": 16 },
+    { "type": "text", "id": "anchor", "label": "Anchor", "info": "Optional link target, e.g. diaphragm-seals for #diaphragm-seals." },
+    { "type": "select", "id": "theme", "label": "Background", "default": "base", "options": [ { "value": "base", "label": "White" }, { "value": "alt", "label": "Light grey" }, { "value": "dark", "label": "Dark" } ] }
+  ],
+  "blocks": [
+    {
+      "type": "spec",
+      "name": "Key figure",
+      "limit": 12,
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label" },
+        { "type": "text", "id": "value", "label": "Value" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Technology deep dive" } ]
+}
+{% endschema %}

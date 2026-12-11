@@ -1,0 +1,808 @@
+{%- comment -%}
+  Technology tabs: an overview of technology areas shown as numbered cards. Selecting a card
+  opens its in-depth panel (text, key figures and products); selecting it again closes it.
+  First use: the Labom technology partner page (templates/page.technology-partner.json).
+
+  - Desktop: cards in a grid; the open panel appears full width below the grid.
+  - Mobile: the open panel appears directly below its card (accordion).
+  - Each panel can be opened from a link to #anchor (e.g. /pages/labom#hydrogen).
+  - Closed panels use hidden="until-found", so the browser's find-in-page still finds their text.
+
+  Uses the site's own styles: section heading (Content [Blocks]), numbered items ("_01"),
+  side label and body text (Content [Offset]).
+{%- endcomment -%}
+
+{%- liquid
+  assign sid = section.id
+  assign theme = section.settings.theme
+-%}
+
+{% style %}
+  #shopify-section-{{ sid }} .tech-tabs__intro { margin: 0 0 24px; max-width: 640px; font-size: 17px; line-height: 25px; }
+  #shopify-section-{{ sid }} .tech-panel__label {
+    font-family: antarctican-mono, ui-monospace, monospace;
+    font-size: 14px;
+    line-height: 22px;
+    letter-spacing: 0.4px;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  #shopify-section-{{ sid }} .tech-tabs__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    row-gap: 0;
+  }
+  #shopify-section-{{ sid }} .tech-tab {
+    display: flex;
+    flex-direction: column;
+    row-gap: 12px;
+    width: 100%;
+    margin: 0;
+    padding: 24px 0;
+    border: 0;
+    border-top: 1px solid #D6DBDD;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    position: relative;
+  }
+  #shopify-section-{{ sid }} .tech-tab__number { display: block; }
+  #shopify-section-{{ sid }} .tech-tab__heading {
+    margin: 0;
+    padding-right: 32px;
+    font-size: 1.8rem;
+    text-transform: uppercase;
+  }
+  #shopify-section-{{ sid }} .tech-tab__summary {
+    font-size: 15px;
+    line-height: 23px;
+    letter-spacing: -0.08px;
+  }
+  #shopify-section-{{ sid }} .tech-tab__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 4px;
+    font-size: 15px;
+    line-height: 23px;
+    font-weight: 600;
+    color: #0F7F92;
+  }
+  #shopify-section-{{ sid }} .tech-tab__icon {
+    position: relative;
+    width: 12px;
+    height: 12px;
+    flex: none;
+  }
+  #shopify-section-{{ sid }} .tech-tab__icon::before,
+  #shopify-section-{{ sid }} .tech-tab__icon::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 5px;
+    width: 12px;
+    height: 2px;
+    background: currentColor;
+    transition: transform .2s ease-out;
+  }
+  #shopify-section-{{ sid }} .tech-tab__icon::after { transform: rotate(90deg); }
+  #shopify-section-{{ sid }} .tech-tab[aria-expanded="true"] .tech-tab__icon::after { transform: rotate(0); }
+  #shopify-section-{{ sid }} .tech-tab .tech-tab__less { display: none; }
+  #shopify-section-{{ sid }} .tech-tab[aria-expanded="true"] .tech-tab__less { display: inline; }
+  #shopify-section-{{ sid }} .tech-tab[aria-expanded="true"] .tech-tab__open { display: none; }
+  #shopify-section-{{ sid }} .tech-tab:hover .tech-tab__heading,
+  #shopify-section-{{ sid }} .tech-tab:focus-visible .tech-tab__heading { text-decoration: underline; text-underline-offset: 4px; }
+  #shopify-section-{{ sid }} .tech-tab:focus-visible { outline: 2px solid #0F7F92; outline-offset: 4px; }
+  #shopify-section-{{ sid }} .tech-tab[aria-expanded="true"] { border-top: 3px solid #0F7F92; padding-top: 22px; }
+
+  #shopify-section-{{ sid }} .tech-panel {
+    margin: 0 0 24px;
+    padding: 32px 24px;
+    background: #FFFFFF;
+    color: #212224;
+    border-top: 3px solid #0F7F92;
+  }
+  #shopify-section-{{ sid }} .tech-panel[hidden] { display: none; }
+  /* On a white band, set the panel apart with a light grey background */
+  #shopify-section-{{ sid }} .theme--base .tech-panel { background: #F2F4F6; }
+  #shopify-section-{{ sid }} .tech-panel__grid { display: grid; grid-template-columns: 1fr; row-gap: 24px; }
+  #shopify-section-{{ sid }} .tech-panel__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  #shopify-section-{{ sid }} .tech-panel__label { margin: 0 0 12px; }
+  #shopify-section-{{ sid }} .tech-panel__heading { margin: 0; }
+  #shopify-section-{{ sid }} .tech-panel__close {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  #shopify-section-{{ sid }} .tech-panel__close:hover { text-decoration: underline; }
+  #shopify-section-{{ sid }} .tech-panel__close:focus-visible { outline: 2px solid #0F7F92; outline-offset: 4px; }
+  #shopify-section-{{ sid }} .tech-panel__close-icon { position: relative; width: 12px; height: 12px; }
+  #shopify-section-{{ sid }} .tech-panel__close-icon::before,
+  #shopify-section-{{ sid }} .tech-panel__close-icon::after {
+    content: ""; position: absolute; left: 0; top: 5px; width: 12px; height: 2px; background: currentColor; transform: rotate(45deg);
+  }
+  #shopify-section-{{ sid }} .tech-panel__close-icon::after { transform: rotate(-45deg); }
+  #shopify-section-{{ sid }} .tech-panel__side { margin: 0; }
+  #shopify-section-{{ sid }} .tech-panel .section__content ul + p,
+  #shopify-section-{{ sid }} .tech-panel .section__content ol + p { margin-top: 24px; }
+  #shopify-section-{{ sid }} .tech-panel .section__content > :first-child { margin-top: 0; }
+  #shopify-section-{{ sid }} .tech-panel .section__content > :last-child { margin-bottom: 0; }
+
+  #shopify-section-{{ sid }} .tech-aside__label { margin: 0 0 12px; text-transform: uppercase; }
+  #shopify-section-{{ sid }} .tech-aside__group + .tech-aside__group { margin-top: 40px; }
+  #shopify-section-{{ sid }} .tech-specs { margin: 0; }
+  #shopify-section-{{ sid }} .tech-specs__row { padding: 12px 0; border-top: 1px solid #D6DBDD; }
+  #shopify-section-{{ sid }} .tech-specs__row:last-child { border-bottom: 1px solid #D6DBDD; }
+  #shopify-section-{{ sid }} .tech-specs dt { font-size: 13px; line-height: 1.4; color: #66787F; }
+  #shopify-section-{{ sid }} .tech-specs dd { margin: 2px 0 0; font-size: 17px; line-height: 1.4; }
+  #shopify-section-{{ sid }} .tech-products { margin: 0; padding: 0; list-style: none; }
+  #shopify-section-{{ sid }} .tech-products li { margin: 0; padding: 0; border-top: 1px solid #D6DBDD; }
+  #shopify-section-{{ sid }} .tech-products li::before { content: none; }
+  #shopify-section-{{ sid }} .tech-products li:last-child { border-bottom: 1px solid #D6DBDD; }
+  #shopify-section-{{ sid }} .tech-products a {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 16px;
+    align-items: center;
+    padding: 10px 0;
+    color: inherit;
+    text-decoration: none;
+    font-size: 15px;
+    line-height: 1.35;
+  }
+  #shopify-section-{{ sid }} .tech-products a:hover .tech-products__title,
+  #shopify-section-{{ sid }} .tech-products a:focus-visible .tech-products__title { text-decoration: underline; }
+  #shopify-section-{{ sid }} .tech-products img {
+    display: block;
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    background: #fff;
+    border: 1px solid #ECEEF0;
+  }
+
+  /* Photos and video */
+  #shopify-section-{{ sid }} .tech-tab__media { display: none; }
+  #shopify-section-{{ sid }} .tech-media { margin: 0; }
+  #shopify-section-{{ sid }} .tech-media__frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #30373A;
+  }
+  #shopify-section-{{ sid }} .tech-media__frame img,
+  #shopify-section-{{ sid }} .tech-media__frame iframe {
+    position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover;
+  }
+  #shopify-section-{{ sid }} .tech-media--product .tech-media__frame { background: #FFFFFF; border: 1px solid #ECEEF0; }
+  #shopify-section-{{ sid }} .tech-media--product .tech-media__frame img { object-fit: contain; padding: 24px; }
+  #shopify-section-{{ sid }} .tech-media figcaption { margin-top: 8px; font-size: 13px; line-height: 1.4; color: #66787F; }
+  #shopify-section-{{ sid }} .tech-media__external { color: #0F7F92; font-weight: 600; }
+  #shopify-section-{{ sid }} .tech-video__play {
+    position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0;
+    background: #30373A; color: #FFFFFF; cursor: pointer;
+  }
+  #shopify-section-{{ sid }} .tech-video__play img { transition: transform .4s ease-out, opacity .2s ease-out; }
+  #shopify-section-{{ sid }} .tech-video__play:hover img { transform: scale(1.03); opacity: .9; }
+  #shopify-section-{{ sid }} .tech-video__icon {
+    position: absolute; left: 50%; top: 50%; width: 72px; height: 72px; margin: -36px 0 0 -36px;
+    border-radius: 50%; background: #0F7F92; box-shadow: 0 4px 16px rgba(0,0,0,.25);
+    transition: transform .2s ease-out;
+  }
+  #shopify-section-{{ sid }} .tech-video__icon::after {
+    content: ""; position: absolute; left: 29px; top: 23px;
+    border-style: solid; border-width: 13px 0 13px 21px; border-color: transparent transparent transparent #FFFFFF;
+  }
+  #shopify-section-{{ sid }} .tech-video__play:hover .tech-video__icon { transform: scale(1.08); }
+  #shopify-section-{{ sid }} .tech-video__play:focus-visible { outline: 3px solid #0F7F92; outline-offset: 3px; }
+  #shopify-section-{{ sid }} .tech-video__tag {
+    position: absolute; left: 16px; bottom: 16px; padding: 4px 10px; background: rgba(33,34,36,.8);
+    font-family: antarctican-mono, ui-monospace, monospace; font-size: 12px; line-height: 18px;
+    letter-spacing: .4px; font-weight: 600; text-transform: uppercase;
+  }
+
+  @media (min-width: 48em) {
+    #shopify-section-{{ sid }} .tech-panel { padding: 40px; }
+  }
+
+  @media (min-width: 64em) {
+    #shopify-section-{{ sid }} .tech-tabs__grid {
+      grid-template-columns: repeat({{ section.settings.columns }}, 1fr);
+      column-gap: 48px;
+    }
+    #shopify-section-{{ sid }} .tech-tab { padding: 28px 0 32px; order: var(--row-order, 0); }
+    #shopify-section-{{ sid }} .tech-tabs--cards .tech-tab__media {
+      display: block; position: relative; aspect-ratio: 3 / 2; margin-bottom: 8px; overflow: hidden;
+      background: #FFFFFF;
+    }
+    #shopify-section-{{ sid }} .tech-tabs--cards .tech-tab__media img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease-out;
+    }
+    #shopify-section-{{ sid }} .tech-tabs--cards .tech-tab__media--product img { object-fit: contain; padding: 20px; }
+    #shopify-section-{{ sid }} .tech-tabs--cards .tech-tab:hover .tech-tab__media img { transform: scale(1.04); }
+    #shopify-section-{{ sid }} .tech-tabs--cards .tech-tab__video-tag {
+      position: absolute; right: 12px; top: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px;
+      background: #0F7F92; color: #FFFFFF;
+      font-family: antarctican-mono, ui-monospace, monospace; font-size: 12px; line-height: 18px; letter-spacing: .4px; font-weight: 600; text-transform: uppercase;
+    }
+    #shopify-section-{{ sid }} .tech-tabs--cards .tech-tab__video-tag::before {
+      content: ""; border-style: solid; border-width: 5px 0 5px 8px; border-color: transparent transparent transparent currentColor;
+    }
+    #shopify-section-{{ sid }} .tech-tab[aria-expanded="true"] { padding-top: 26px; }
+    /* Panels sit below all the cards, full width */
+    #shopify-section-{{ sid }} .tech-panel {
+      grid-column: 1 / -1;
+      order: var(--row-order, 99);
+      margin: 8px 0 24px;
+      padding: 40px 48px 48px;
+    }
+    #shopify-section-{{ sid }} .tech-panel__grid {
+      grid-template-columns: repeat(12, 1fr);
+      column-gap: 24px;
+      row-gap: 32px;
+    }
+    #shopify-section-{{ sid }} .tech-panel__top { grid-column: 1 / -1; }
+    #shopify-section-{{ sid }} .tech-panel__heading { max-width: 760px; }
+    /* Cards layout: text | key figures | products, side by side */
+    #shopify-section-{{ sid }} .tech-panel__grid { column-gap: 32px; row-gap: 24px; }
+    #shopify-section-{{ sid }} .tech-panel__top { grid-row: 1; }
+    #shopify-section-{{ sid }} .tech-panel__side { grid-column: 1 / -1; grid-row: 2; margin-bottom: -8px; }
+    #shopify-section-{{ sid }} .tech-panel__side .section__subheading { margin: 0; color: #66787F; }
+    #shopify-section-{{ sid }} .tech-panel__body { grid-column: 1 / span 5; grid-row: 3; }
+    #shopify-section-{{ sid }} .tech-panel__aside { display: contents; }
+    #shopify-section-{{ sid }} .tech-aside__group + .tech-aside__group { margin-top: 0; }
+    #shopify-section-{{ sid }} .tech-panel__media { grid-column: 1 / span 5; grid-row: 4; }
+    #shopify-section-{{ sid }} .tech-aside__group--specs { grid-column: 6 / span 3; grid-row: 3 / span 2; }
+    #shopify-section-{{ sid }} .tech-aside__group--products { grid-column: 9 / span 4; grid-row: 3 / span 2; }
+    #shopify-section-{{ sid }} .tech-panel__aside:not(:has(.tech-aside__group--specs)) .tech-aside__group--products { grid-column: 7 / span 6; }
+    #shopify-section-{{ sid }} .tech-panel--no-aside .tech-panel__body { grid-column: 1 / span 6; }
+    #shopify-section-{{ sid }} .tech-panel--no-aside .tech-panel__media { grid-column: 7 / span 6; grid-row: 3; }
+  }
+
+  /* ---- List layout: names on the left, open technology on the right (desktop) ---- */
+  @media (min-width: 64em) {
+    #shopify-section-{{ sid }} .tech-tabs--list .tech-tabs__grid {
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: repeat({{ section.blocks.size }}, auto) 1fr;
+      column-gap: 24px;
+    }
+    #shopify-section-{{ sid }} .tech-tabs--list .tech-tab {
+      order: 0;
+      grid-column: 1 / span 4;
+      flex-direction: row;
+      align-items: baseline;
+      column-gap: 16px;
+      padding: 20px 16px 20px 0;
+      transition: padding .15s ease-out, background-color .15s ease-out;
+    }
+    #shopify-section-{{ sid }} .tech-tabs--list .tech-tab:last-of-type { border-bottom: 1px solid #D6DBDD; }
+    #shopify-section-{{ sid }} .tech-tabs--list .tech-tab__summary,
+    #shopify-section-{{ sid }} .tech-tabs--list .tech-tab__more { display: none; }
+    #shopify-section-{{ sid }} .tech-tabs--list .tech-tab__heading { padding-right: 0; }
+    #shopify-section-{{ sid }} .tech-tabs--list .tech-tab::after {
+      content: "";
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      width: 8px;
+      height: 8px;
+      border-top: 2px solid currentColor;
+      border-right: 2px solid currentColor;
+      transform: translateY(-50%) rotate(45deg);
+      opacity: 0;
+      transition: opacity .15s ease-out;
+    }
+    #shopify-section-{{ sid }} .tech-tabs--list .tech-tab:hover::after { opacity: .4; }
+    #shopify-section-{{ sid }} .tech-tabs--list .tech-tab[aria-expanded="true"] {
+      padding: 20px 40px 20px 16px;
+      border-top: 1px solid #D6DBDD;
+      box-shadow: inset 3px 0 0 #0F7F92;
+      background: #FFFFFF;
+    }
+    #shopify-section-{{ sid }} .theme--base.tech-tabs--list .tech-tab[aria-expanded="true"] { background: #F2F4F6; }
+    #shopify-section-{{ sid }} .tech-tabs--list .tech-tab[aria-expanded="true"]::after { opacity: 1; color: #0F7F92; }
+    #shopify-section-{{ sid }} .tech-tabs--list .tech-tab[aria-expanded="true"] .tech-tab__heading { text-decoration: none; }
+    #shopify-section-{{ sid }} .tech-tabs--list .tech-panel {
+      grid-column: 5 / -1;
+      grid-row: 1 / span {{ section.blocks.size | plus: 1 }};
+      order: 0;
+      margin: 0;
+      padding: 40px;
+      border-top: 0;
+      box-shadow: inset 3px 0 0 #0F7F92;
+    }
+    #shopify-section-{{ sid }} .tech-tabs--list .tech-panel__grid { grid-template-columns: repeat(8, 1fr); }
+    #shopify-section-{{ sid }} .tech-tabs--list .tech-panel__close { display: none; }
+    #shopify-section-{{ sid }} .tech-tabs--list .tech-panel__side { grid-column: 1 / -1; }
+    #shopify-section-{{ sid }} .tech-tabs--list .tech-panel__side .section__subheading { margin: 0; color: #66787F; }
+    /* List layout: text with products underneath, key figures beside */
+    #shopify-section-{{ sid }} .tech-tabs--list .tech-panel__body { grid-column: 1 / span 5; grid-row: 3; }
+    #shopify-section-{{ sid }} .tech-tabs--list .tech-panel__media { grid-column: 1 / span 5; grid-row: 4; }
+    #shopify-section-{{ sid }} .tech-tabs--list .tech-aside__group--specs { grid-column: 6 / span 3; grid-row: 3 / span 3; }
+    #shopify-section-{{ sid }} .tech-tabs--list .tech-aside__group--products { grid-column: 1 / span 5; grid-row: 5; margin-top: 8px; }
+    #shopify-section-{{ sid }} .tech-tabs--list .tech-panel__aside:not(:has(.tech-aside__group--specs)) .tech-aside__group--products { grid-column: 6 / span 3; grid-row: 3 / span 2; margin-top: 0; }
+    #shopify-section-{{ sid }} .tech-tabs--list .tech-panel--no-aside .tech-panel__body { grid-column: 1 / -1; }
+    #shopify-section-{{ sid }} .tech-tabs--list .tech-panel--no-aside .tech-panel__media { grid-column: 1 / -1; grid-row: 4; }
+  }
+
+  /* ---- Tabs layout: a row of tabs across the top, the open technology full width below (desktop).
+     Text, media and key figures sit side by side and products run in one row, so a panel fits on one screen. ---- */
+  @media (min-width: 64em) {
+    #shopify-section-{{ sid }} .tech-tabs--tabs .tech-tabs__grid {
+      grid-template-columns: repeat({{ section.blocks.size }}, minmax(0, 1fr));
+      column-gap: 4px;
+    }
+    #shopify-section-{{ sid }} .tech-tabs--tabs .tech-tab {
+      order: 0;
+      grid-row: 1;
+      row-gap: 6px;
+      padding: 16px 16px 18px;
+      border-top: 3px solid #D6DBDD;
+      transition: background-color .15s ease-out, border-color .15s ease-out;
+    }
+    #shopify-section-{{ sid }} .tech-tabs--tabs .tech-tab__summary,
+    #shopify-section-{{ sid }} .tech-tabs--tabs .tech-tab__more { display: none; }
+    #shopify-section-{{ sid }} .tech-tabs--tabs .tech-tab__heading { padding-right: 0; font-size: 1.5rem; line-height: 1.35; letter-spacing: .3px; }
+    #shopify-section-{{ sid }} .tech-tabs--tabs .tech-tab:hover { border-top-color: #66787F; }
+    #shopify-section-{{ sid }} .tech-tabs--tabs .tech-tab[aria-expanded="true"] {
+      padding-top: 16px;
+      border-top-color: #0F7F92;
+      background: #FFFFFF;
+    }
+    #shopify-section-{{ sid }} .theme--base.tech-tabs--tabs .tech-tab[aria-expanded="true"] { background: #F2F4F6; }
+    #shopify-section-{{ sid }} .tech-tabs--tabs .tech-tab[aria-expanded="true"] .tech-tab__heading { text-decoration: none; }
+    #shopify-section-{{ sid }} .tech-tabs--tabs .tech-tab[aria-expanded="true"] .tech-tab__number { color: #0F7F92; }
+
+    #shopify-section-{{ sid }} .tech-tabs--tabs .tech-panel {
+      order: 0;
+      grid-column: 1 / -1;
+      grid-row: 2;
+      margin: 0;
+      padding: 28px 40px 28px;
+      border-top: 0;
+    }
+    #shopify-section-{{ sid }} .tech-tabs--tabs .tech-panel__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 40px; row-gap: 20px; }
+    #shopify-section-{{ sid }} .tech-tabs--tabs .tech-panel__close,
+    #shopify-section-{{ sid }} .tech-tabs--tabs .tech-panel__side { display: none; }
+    #shopify-section-{{ sid }} .tech-tabs--tabs .tech-panel__top { grid-column: 1 / -1; grid-row: 1; }
+    #shopify-section-{{ sid }} .tech-tabs--tabs .tech-panel__label { margin-bottom: 6px; }
+    #shopify-section-{{ sid }} .tech-tabs--tabs .tech-panel__heading { max-width: none; font-size: 3rem; line-height: 1.2; }
+    #shopify-section-{{ sid }} .tech-tabs--tabs .tech-panel__body { grid-column: 1 / span 5; grid-row: 2; }
+    #shopify-section-{{ sid }} .tech-tabs--tabs .tech-panel .section__content { font-size: 16px; line-height: 25px; }
+    #shopify-section-{{ sid }} .tech-tabs--tabs .tech-panel__media { grid-column: 6 / span 4; grid-row: 2; }
+    #shopify-section-{{ sid }} .tech-tabs--tabs .tech-aside__group--specs { grid-column: 10 / span 3; grid-row: 2; }
+    #shopify-section-{{ sid }} .tech-tabs--tabs .tech-specs__row { padding: 8px 0; }
+    #shopify-section-{{ sid }} .tech-tabs--tabs .tech-specs dd { font-size: 15px; }
+    /* Products: one row of compact links */
+    #shopify-section-{{ sid }} .tech-tabs--tabs .tech-aside__group--products { grid-column: 1 / -1; grid-row: 3; padding-top: 20px; border-top: 1px solid #D6DBDD; }
+    #shopify-section-{{ sid }} .tech-tabs--tabs .tech-products {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px;
+    }
+    #shopify-section-{{ sid }} .tech-tabs--tabs .tech-products li,
+    #shopify-section-{{ sid }} .tech-tabs--tabs .tech-products li:last-child { border: 0; }
+    #shopify-section-{{ sid }} .tech-tabs--tabs .tech-products a {
+      grid-template-columns: 48px 1fr; gap: 12px; height: 100%; padding: 8px 12px 8px 8px;
+      background: #FFFFFF; border: 1px solid #ECEEF0; font-size: 13px; line-height: 1.3;
+      transition: border-color .15s ease-out;
+    }
+    #shopify-section-{{ sid }} .tech-tabs--tabs .tech-products a:hover { border-color: #0F7F92; }
+    #shopify-section-{{ sid }} .tech-tabs--tabs .tech-products img { width: 48px; height: 48px; border: 0; }
+    #shopify-section-{{ sid }} .tech-tabs--tabs .tech-products__title {
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    /* Without key figures the media takes their place */
+    #shopify-section-{{ sid }} .tech-tabs--tabs .tech-panel__grid:not(:has(.tech-aside__group--specs)) .tech-panel__body { grid-column: 1 / span 6; }
+    #shopify-section-{{ sid }} .tech-tabs--tabs .tech-panel__grid:not(:has(.tech-aside__group--specs)) .tech-panel__media { grid-column: 7 / span 6; }
+    #shopify-section-{{ sid }} .tech-tabs--tabs .tech-panel__aside:not(:has(.tech-aside__group--specs)) .tech-aside__group--products { grid-column: 1 / -1; grid-row: 3; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #shopify-section-{{ sid }} .tech-tab__icon::before,
+    #shopify-section-{{ sid }} .tech-tab__icon::after { transition: none; }
+  }
+{% endstyle %}
+
+<section class="section--content-blocks section--tech-tabs tech-tabs--{{ section.settings.layout | default: 'cards' }} theme--{{ theme }} wrap--container" data-tech-tabs data-layout="{{ section.settings.layout | default: 'cards' }}">
+  <div class="section__grid wrap--max push--center">
+    {%- if section.settings.heading_small != blank -%}
+      <div class="container--heading-small section__primary-heading">
+        <h2 class="section__heading--small">{{ section.settings.heading_small | escape }}</h2>
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.heading_large != blank -%}
+      <div class="container--heading-large">
+        <h3 class="section__heading--large {{ section.settings.heading_size }}">{{ section.settings.heading_large | escape }}</h3>
+      </div>
+    {%- endif -%}
+
+    <div class="container--feed">
+      {%- if section.settings.intro != blank -%}
+        <p class="tech-tabs__intro">{{ section.settings.intro | escape }}</p>
+      {%- endif -%}
+      <div class="tech-tabs__grid">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign number = forloop.index | prepend: '00' | slice: -2, 2
+            comment
+              Cards layout on desktop: each panel opens directly under its own row of cards.
+              Cards in row N get order 2N; their panels get 2N + 1.
+            endcomment
+            assign columns = section.settings.columns | plus: 0
+            if columns < 1
+              assign columns = 3
+            endif
+            assign row_index = forloop.index0 | divided_by: columns
+            assign tab_order = row_index | times: 2
+            assign panel_order = tab_order | plus: 1
+            assign panel_id = block.settings.anchor | default: block.settings.label | handleize
+            if panel_id == blank
+              assign panel_id = 'tech-' | append: block.id
+            endif
+            assign spec_lines = block.settings.specs | newline_to_br | split: '<br />'
+            assign has_specs = false
+            for line in spec_lines
+              if line contains '|'
+                assign has_specs = true
+                break
+              endif
+            endfor
+            assign products = block.settings.products
+            assign has_aside = false
+            if has_specs or products != blank
+              assign has_aside = true
+            endif
+
+            comment
+              Photo: the block's own image; otherwise (if enabled) the first product's photo.
+              Video: a YouTube or Vimeo link. It plays in place, only after it is selected.
+            endcomment
+            assign video = block.settings.video_url
+            assign photo = block.settings.image
+            assign photo_is_product = false
+            if photo == blank and section.settings.product_photo_fallback
+              assign first_product = products | first
+              if first_product.featured_image
+                assign photo = first_product.featured_image
+                assign photo_is_product = true
+              endif
+            endif
+            assign media_title = block.settings.media_caption | default: block.settings.heading | default: block.settings.label
+          -%}
+
+          <button
+            type="button"
+            class="tech-tab"
+            id="tech-tab-{{ block.id }}"
+            aria-expanded="false"
+            aria-controls="{{ panel_id }}"
+            data-tech-tab
+            style="--row-order: {{ tab_order }};"
+            {{ block.shopify_attributes }}
+          >
+            {%- if section.settings.card_images and photo != blank -%}
+              <span class="tech-tab__media{% if photo_is_product %} tech-tab__media--product{% endif %}" aria-hidden="true">
+                {{ photo | image_url: width: 800 | image_tag: alt: '', loading: 'lazy', widths: '400, 600, 800', sizes: '(min-width: 64em) 30vw, 100vw' }}
+                {%- if video != blank -%}<span class="tech-tab__video-tag">{{ section.settings.card_video_text | default: 'Video' | escape }}</span>{%- endif -%}
+              </span>
+            {%- endif -%}
+            {%- if section.settings.show_numbering -%}
+              <span class="item__number tech-tab__number" aria-hidden="true">{{ number }}</span>
+            {%- endif -%}
+            <span class="h3 item__heading tech-tab__heading">{{ block.settings.label | escape }}</span>
+            {%- if block.settings.summary != blank -%}
+              <span class="tech-tab__summary">{{ block.settings.summary | escape }}</span>
+            {%- endif -%}
+            <span class="tech-tab__more" aria-hidden="true">
+              <span class="tech-tab__icon"></span>
+              <span class="tech-tab__open">{{ section.settings.open_text | escape }}</span>
+              <span class="tech-tab__less">{{ section.settings.close_text | escape }}</span>
+            </span>
+          </button>
+
+          <div
+            class="tech-panel{% unless has_aside %} tech-panel--no-aside{% endunless %}"
+            id="{{ panel_id }}"
+            role="region"
+            aria-labelledby="tech-tab-{{ block.id }}"
+            hidden="until-found"
+            data-tech-panel
+            style="--row-order: {{ panel_order }};"
+          >
+            <div class="tech-panel__grid">
+              <div class="tech-panel__top">
+                <div>
+                  <p class="section__heading--small tech-panel__label">
+                    {%- if section.settings.show_numbering %}{{ number }} {% endif -%}
+                    {{- block.settings.label | escape -}}
+                  </p>
+                  {%- if block.settings.heading != blank -%}
+                    <h3 class="section__heading--large h2 tech-panel__heading">{{ block.settings.heading | escape }}</h3>
+                  {%- endif -%}
+                </div>
+                <button type="button" class="tech-panel__close" data-tech-close>
+                  <span class="tech-panel__close-icon" aria-hidden="true"></span>
+                  {{ section.settings.close_text | escape }}
+                </button>
+              </div>
+
+              <div class="tech-panel__side">
+                {%- if block.settings.subheading != blank -%}
+                  <p class="section__subheading">{{ block.settings.subheading | escape }}</p>
+                {%- endif -%}
+              </div>
+
+              <div class="tech-panel__body">
+                <div class="section__content">
+                  {{ block.settings.content }}
+                  {{ block.settings.content_more }}
+                </div>
+              </div>
+
+              {%- if video != blank or photo != blank -%}
+                <figure class="tech-panel__media tech-media{% if photo_is_product and video == blank %} tech-media--product{% endif %}">
+                  <div class="tech-media__frame">
+                    {%- if video != blank -%}
+                      <div class="tech-video" data-tech-video data-type="{{ video.type }}" data-id="{{ video.id }}" data-title="{{ media_title | escape }}">
+                        <button type="button" class="tech-video__play" data-tech-video-play aria-label="Play video: {{ media_title | escape }}">
+                          {%- if block.settings.image != blank -%}
+                            {{ block.settings.image | image_url: width: 1200 | image_tag: alt: '', loading: 'lazy', widths: '600, 900, 1200', sizes: '(min-width: 64em) 40vw, 100vw' }}
+                          {%- elsif video.type == 'youtube' -%}
+                            <img src="https://i.ytimg.com/vi/{{ video.id }}/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720" onerror="this.onerror=null;this.src=this.src.replace('maxresdefault','hqdefault')">
+                          {%- endif -%}
+                          <span class="tech-video__icon"></span>
+                          <span class="tech-video__tag">{{ section.settings.video_label | escape }}</span>
+                        </button>
+                      </div>
+                    {%- else -%}
+                      {%- assign photo_alt = photo.alt | default: block.settings.label -%}
+                      {{ photo | image_url: width: 1200 | image_tag: alt: photo_alt, loading: 'lazy', widths: '600, 900, 1200', sizes: '(min-width: 64em) 40vw, 100vw' }}
+                    {%- endif -%}
+                  </div>
+                  {%- if block.settings.media_caption != blank or video != blank -%}
+                    <figcaption>
+                      {{- block.settings.media_caption | escape -}}
+                      {%- if video != blank -%}
+                        {%- if block.settings.media_caption != blank %} · {% endif -%}
+                        <a href="{%- if video.type == 'vimeo' -%}https://vimeo.com/{{ video.id }}{%- else -%}https://www.youtube.com/watch?v={{ video.id }}{%- endif -%}" target="_blank" rel="noopener" class="tech-media__external">{{ section.settings.watch_external_text | default: 'Watch on YouTube' | escape }}<span class="visually-hidden"> (opens in a new tab)</span></a>
+                      {%- endif -%}
+                    </figcaption>
+                  {%- endif -%}
+                </figure>
+              {%- endif -%}
+
+              {%- if has_aside -%}
+                <div class="tech-panel__aside">
+                  {%- if has_specs -%}
+                    <div class="tech-aside__group tech-aside__group--specs">
+                      {%- if block.settings.specs_heading != blank -%}
+                        <h4 class="section__heading--small tech-aside__label">{{ block.settings.specs_heading | escape }}</h4>
+                      {%- endif -%}
+                      <dl class="tech-specs">
+                        {%- for line in spec_lines -%}
+                          {%- if line contains '|' -%}
+                            {%- assign parts = line | split: '|' -%}
+                            <div class="tech-specs__row">
+                              <dt>{{ parts[0] | strip | escape }}</dt>
+                              <dd>{{ line | remove_first: parts[0] | remove_first: '|' | strip | escape }}</dd>
+                            </div>
+                          {%- endif -%}
+                        {%- endfor -%}
+                      </dl>
+                    </div>
+                  {%- endif -%}
+
+                  {%- if products != blank -%}
+                    <div class="tech-aside__group tech-aside__group--products">
+                      {%- if block.settings.products_heading != blank -%}
+                        <h4 class="section__heading--small tech-aside__label">{{ block.settings.products_heading | escape }}</h4>
+                      {%- endif -%}
+                      <ul class="tech-products">
+                        {%- for product in products -%}
+                          <li>
+                            <a href="{{ product.url }}">
+                              {%- if product.featured_image -%}
+                                {{ product.featured_image | image_url: width: 112, height: 112 | image_tag: alt: '', loading: 'lazy', width: 56, height: 56 }}
+                              {%- else -%}
+                                <span aria-hidden="true"></span>
+                              {%- endif -%}
+                              <span class="tech-products__title">{{ product.title | escape }}</span>
+                            </a>
+                          </li>
+                        {%- endfor -%}
+                      </ul>
+                    </div>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var root = document.querySelector('#shopify-section-{{ sid }} [data-tech-tabs]');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = 'true';
+
+    var tabs = Array.prototype.slice.call(root.querySelectorAll('[data-tech-tab]'));
+    var desktop = window.matchMedia('(min-width: 64em)');
+    var isList = root.getAttribute('data-layout') === 'list' || root.getAttribute('data-layout') === 'tabs';
+    // List and tabs layouts on desktop behave as tabs: one technology is always open.
+    function alwaysOpen() { return isList && desktop.matches; }
+
+    function headerOffset() { return window.innerWidth < 719 ? 56 : 80; }
+    function panelFor(tab) { return document.getElementById(tab.getAttribute('aria-controls')); }
+
+    function setOpen(tab, open) {
+      var panel = panelFor(tab);
+      tab.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) { panel.removeAttribute('hidden'); } else { stopVideos(panel); panel.setAttribute('hidden', 'until-found'); }
+    }
+
+    // Videos load from YouTube/Vimeo only when played; closing a panel stops its video.
+    function stopVideos(scope) {
+      Array.prototype.forEach.call(scope.querySelectorAll('[data-tech-video].is-playing'), function (box) {
+        box.innerHTML = box.getAttribute('data-poster-html');
+        box.classList.remove('is-playing');
+      });
+    }
+    root.addEventListener('click', function (event) {
+      var button = event.target.closest('[data-tech-video-play]');
+      if (!button) return;
+      var box = button.parentNode;
+      var id = encodeURIComponent(box.getAttribute('data-id'));
+      var src = box.getAttribute('data-type') === 'vimeo'
+        ? 'https://player.vimeo.com/video/' + id + '?autoplay=1&dnt=1'
+        : 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1';
+      var frame = document.createElement('iframe');
+      frame.src = src;
+      frame.title = box.getAttribute('data-title') || 'Video';
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.allowFullscreen = true;
+      // YouTube refuses to play embeds that arrive without a referrer (error 153).
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      box.setAttribute('data-poster-html', box.innerHTML);
+      box.innerHTML = '';
+      box.appendChild(frame);
+      box.classList.add('is-playing');
+      frame.focus();
+    });
+
+    function scrollToEl(el) {
+      var top = el.getBoundingClientRect().top + window.pageYOffset - headerOffset() - 16;
+      window.scrollTo({ top: top, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
+
+    function open(tab, opts) {
+      opts = opts || {};
+      var before = tab.getBoundingClientRect().top;
+      tabs.forEach(function (t) { setOpen(t, t === tab); });
+      // Keep the selected card where it was, even if a panel above it closed.
+      var shift = tab.getBoundingClientRect().top - before;
+      if (shift) window.scrollBy(0, shift);
+      var panel = panelFor(tab);
+      // Only scroll when arriving from a link to a specific tab (e.g. #hydrogen), never on click.
+      if (opts.scroll === 'panel') scrollToEl(desktop.matches ? panel : tab);
+      if (opts.updateHash !== false && history.replaceState) history.replaceState(null, '', '#' + panel.id);
+    }
+
+    function close(tab, focusTab) {
+      setOpen(tab, false);
+      if (history.replaceState && location.hash === '#' + panelFor(tab).id) {
+        history.replaceState(null, '', location.pathname + location.search);
+      }
+      if (focusTab) tab.focus({ preventScroll: true });
+    }
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        if (tab.getAttribute('aria-expanded') === 'true') {
+          if (!alwaysOpen()) close(tab);
+        } else {
+          open(tab);
+        }
+      });
+      var panel = panelFor(tab);
+      // Find-in-page revealed a closed panel: mark it open.
+      panel.addEventListener('beforematch', function () { open(tab, { updateHash: false }); });
+      panel.querySelector('[data-tech-close]').addEventListener('click', function () { close(tab, true); });
+    });
+
+    function openFromHash() {
+      if (!location.hash) return;
+      var id = decodeURIComponent(location.hash.slice(1));
+      tabs.forEach(function (tab) {
+        if (tab.getAttribute('aria-controls') === id) open(tab, { scroll: 'panel', updateHash: false });
+      });
+    }
+    function ensureOpen() {
+      if (!alwaysOpen() || !tabs.length) return;
+      var anyOpen = tabs.some(function (t) { return t.getAttribute('aria-expanded') === 'true'; });
+      if (!anyOpen) tabs.forEach(function (t, i) { setOpen(t, i === 0); });
+    }
+    openFromHash();
+    ensureOpen();
+    window.addEventListener('hashchange', openFromHash);
+    if (desktop.addEventListener) desktop.addEventListener('change', ensureOpen);
+
+    // Theme editor: selecting a block opens its panel.
+    document.addEventListener('shopify:block:select', function (event) {
+      tabs.forEach(function (tab) {
+        if (tab.id === 'tech-tab-' + event.detail.blockId) open(tab, { updateHash: false });
+      });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Technology tabs",
+  "class": "technology-tabs",
+  "settings": [
+    { "type": "text", "id": "heading_small", "label": "Small heading", "default": "Technology Overview", "info": "Also used as the entry in the header's \"Jump to section\" menu." },
+    { "type": "text", "id": "heading_large", "label": "Large heading" },
+    { "type": "select", "id": "heading_size", "label": "Large heading size", "default": "h2", "options": [ { "value": "h1", "label": "H1" }, { "value": "h2", "label": "H2" } ] },
+    { "type": "text", "id": "intro", "label": "Intro line", "default": "Select a technology to read the details." },
+    { "type": "checkbox", "id": "show_numbering", "label": "Show numbering", "default": true },
+    { "type": "select", "id": "layout", "label": "Layout", "default": "cards", "options": [ { "value": "cards", "label": "Cards (details open below)" }, { "value": "list", "label": "List (details beside the list)" }, { "value": "tabs", "label": "Tabs (row of tabs, details full width below)" } ], "info": "On mobile all layouts open the details below the selected item." },
+    { "type": "select", "id": "columns", "label": "Columns on desktop (cards layout)", "default": "3", "options": [ { "value": "2", "label": "2" }, { "value": "3", "label": "3" }, { "value": "4", "label": "4" } ] },
+    { "type": "text", "id": "open_text", "label": "Open label", "default": "Explore the technology" },
+    { "type": "text", "id": "close_text", "label": "Close label", "default": "Close" },
+    { "type": "header", "content": "Photos and video" },
+    { "type": "checkbox", "id": "card_images", "label": "Show photos on the cards", "default": false, "info": "Cards layout, desktop only." },
+    { "type": "checkbox", "id": "product_photo_fallback", "label": "Use the first product's photo when a technology has no image", "default": true },
+    { "type": "text", "id": "video_label", "label": "Video label", "default": "Watch video" },
+    { "type": "text", "id": "card_video_text", "label": "Card tag when there is a video", "default": "Video" },
+    { "type": "text", "id": "watch_external_text", "label": "Link to the video site", "default": "Watch on YouTube" },
+    { "type": "select", "id": "theme", "label": "Background", "default": "alt", "options": [ { "value": "base", "label": "White" }, { "value": "alt", "label": "Light grey" }, { "value": "dark", "label": "Dark" } ] }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Technology",
+      "settings": [
+        { "type": "header", "content": "Card" },
+        { "type": "text", "id": "label", "label": "Name" },
+        { "type": "textarea", "id": "summary", "label": "Summary", "info": "One or two sentences shown on the card." },
+        { "type": "text", "id": "anchor", "label": "Anchor", "info": "Link target that opens this panel, e.g. hydrogen for #hydrogen. Defaults to the name." },
+        { "type": "header", "content": "Photo and video" },
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Shown in the details, and on the card if card photos are on. Also the video's cover image." },
+        { "type": "video_url", "id": "video_url", "label": "Video", "accept": ["youtube", "vimeo"], "info": "Plays in place when selected." },
+        { "type": "text", "id": "media_caption", "label": "Caption" },
+        { "type": "header", "content": "Details" },
+        { "type": "text", "id": "heading", "label": "Heading" },
+        { "type": "text", "id": "subheading", "label": "Side label", "info": "Short label beside the text, e.g. \"How it works\"." },
+        { "type": "richtext", "id": "content", "label": "Text" },
+        { "type": "richtext", "id": "content_more", "label": "More text", "info": "Continues the text above." },
+        { "type": "text", "id": "specs_heading", "label": "Key figures heading", "default": "Key figures" },
+        { "type": "textarea", "id": "specs", "label": "Key figures", "info": "One per line: Label | Value" },
+        { "type": "text", "id": "products_heading", "label": "Products heading", "default": "Paquin products" },
+        { "type": "product_list", "id": "products", "label": "Products", "limit": 16 }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Technology tabs" } ]
+}
+{% endschema %}

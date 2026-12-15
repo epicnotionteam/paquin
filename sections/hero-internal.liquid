@@ -79,6 +79,7 @@
     function createSectionAnchors() {
         const sections = document.querySelectorAll('.shopify-section > section');
         const select = document.getElementById('navigation--jump-links');
+        if (!select) return; // jump links turned off for this page
         sections.forEach(section => {
             const heading = section.querySelector('.section__heading--small');
             if (heading) {

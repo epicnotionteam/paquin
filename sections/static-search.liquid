@@ -236,50 +236,117 @@
           {% endfor %}
         </div>
         {% else %}
-          <div class="productgrid--no-results">
-            {% assign title = 'search.general.no_search_performed' | t %}
+          {%- comment -%}
+            Empty state (no results / no search yet). Restyled 2026-12-21 to match the site:
+            mono eyebrow, Paquin Sans Display heading, teal + outline buttons, roomy spacing.
+            Text is written here (not from the locale file) because those locale strings contain broken quote characters.
+          {%- endcomment -%}
+          {%- assign empty_title = 'Search the Paquin catalog' -%}
+          {%- assign empty_text = 'Use the search bar above to search by part number, product type or measurement.' -%}
 
-            {% if search.performed %}
-              {% capture sanitized_terms %}
-                {%
-                  render 'search-sanitizer',
-                  search_terms: search.terms
-                %}
-              {% endcapture %}
+          {%- if search.performed -%}
+            {%- capture sanitized_terms -%}
+              {%- render 'search-sanitizer', search_terms: search.terms -%}
+            {%- endcapture -%}
+            {%- assign safe_terms = sanitized_terms | strip | escape -%}
+            {%- assign safe_category = search_category | escape -%}
 
-              {% assign sanitized_terms = sanitized_terms | strip %}
-
+            {%- if paginate.current_page > 1 -%}
               {%- if search_category != blank -%}
-                {%
-                  assign title = 'search.general.no_results_products_title_in_category'
-                  | t: terms: sanitized_terms, category: search_category
-                %}
+                {%- assign empty_title = 'No more results for &ldquo;' | append: safe_terms | append: '&rdquo; in ' | append: safe_category -%}
               {%- else -%}
-                {% assign title = 'search.general.no_results_title' | t: terms: sanitized_terms, count: search.results_count, results: results %}
+                {%- assign empty_title = 'No more results for &ldquo;' | append: safe_terms | append: '&rdquo;' -%}
               {%- endif -%}
+              {%- assign empty_text = 'You&rsquo;ve reached the end of the results. Try a different word, part number or product type.' -%}
+            {%- elsif search_category != blank -%}
+              {%- assign empty_title = 'No results for &ldquo;' | append: safe_terms | append: '&rdquo; in ' | append: safe_category -%}
+              {%- assign empty_text = 'Try searching all products, or check the spelling of the part number or product type.' -%}
+            {%- else -%}
+              {%- assign empty_title = 'No results for &ldquo;' | append: safe_terms | append: '&rdquo;' -%}
+              {%- assign empty_text = 'Check the spelling, or try a part number, product type or measurement such as &ldquo;pressure transmitter&rdquo;. Our team can also help you find the right product.' -%}
+            {%- endif -%}
+          {%- endif -%}
 
-              {% if paginate.current_page > 1 %}
-                {%- if search_category != blank -%}
-                  {%
-                    assign title = 'search.general.no_more_results_products_title_in_category'
-                    | t: terms: sanitized_terms, category: search_category
-                  %}
-                {%- else -%}
-                  {% assign title = 'search.general.no_more_results_products_title' | t: terms: sanitized_terms %}
-                {%- endif -%}
-              {% endif %}
-            {% endif %}
+          <div class="productgrid--no-results search-empty">
+            <p class="search-empty__eyebrow">Search</p>
+            <h2 class="search-empty__title">{{ empty_title }}</h2>
+            <p class="search-empty__text">{{ empty_text }}</p>
 
-            <h2 class="productgrid--no-results-title">
-              {{ title }}
-            </h2>
-
-            {% if search.performed %}
-              <a class="productgrid--no-results-button" href="{{ routes.all_products_collection_url }}">
-                {{ 'search.general.view_all_products' | t }}
-              </a>
-            {% endif %}
+            {%- if search.performed -%}
+              <div class="search-empty__actions">
+                <a class="search-empty__button search-empty__button--primary" href="{{ routes.all_products_collection_url }}">
+                  {{- 'search.general.view_all_products' | t -}}
+                </a>
+                <a class="search-empty__button search-empty__button--secondary" href="/pages/contact">Contact our team</a>
+              </div>
+            {%- endif -%}
           </div>
+
+          <style>
+            .search-empty {
+              max-width: 760px;
+              margin: 3rem auto 5rem;
+              padding: 3.5rem 1.5rem;
+              background: #f5f6f7;
+              text-align: center;
+            }
+            .search-empty__eyebrow {
+              margin: 0 0 1rem;
+              font-family: antarctican-mono, ui-monospace, monospace;
+              font-size: 14px;
+              font-weight: 600;
+              letter-spacing: 0.4px;
+              text-transform: uppercase;
+              color: #0f7f92;
+            }
+            .search-empty__title {
+              margin: 0 0 1rem;
+              font-family: "Paquin Sans Display", sans-serif;
+              font-size: 36px;
+              font-weight: 400;
+              line-height: 1.2;
+              letter-spacing: 0.24px;
+              color: #121212;
+              overflow-wrap: anywhere;
+            }
+            .search-empty__text {
+              max-width: 560px;
+              margin: 0 auto 2rem;
+              font-size: 17px;
+              line-height: 1.6;
+              color: #4a4f52;
+            }
+            .search-empty__actions {
+              display: flex;
+              flex-wrap: wrap;
+              justify-content: center;
+              gap: 0.75rem;
+            }
+            .search-empty__button {
+              display: inline-block;
+              padding: 16px 32px;
+              font-family: antarctican-mono, ui-monospace, monospace;
+              font-size: 14px;
+              font-weight: 600;
+              letter-spacing: 0.4px;
+              line-height: 1.6;
+              text-transform: uppercase;
+              text-decoration: none;
+              border: 1px solid #0f7f92;
+              transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+            }
+            .search-empty__button--primary { background: #0f7f92; color: #fff; }
+            .search-empty__button--primary:hover,
+            .search-empty__button--primary:focus-visible { background: #0b6474; border-color: #0b6474; color: #fff; }
+            .search-empty__button--secondary { background: transparent; color: #121212; border-color: #121212; }
+            .search-empty__button--secondary:hover,
+            .search-empty__button--secondary:focus-visible { background: #121212; color: #fff; }
+            @media screen and (max-width: 719px) {
+              .search-empty { margin: 2rem 0 3rem; padding: 2.5rem 1.25rem; }
+              .search-empty__title { font-size: 28px; }
+              .search-empty__actions { flex-direction: column; align-items: stretch; }
+            }
+          </style>
         {% endif %}
       </div>
 

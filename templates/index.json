@@ -43,7 +43,7 @@
       "name": "Seasonal snow",
       "settings": {
         "enabled": true,
-        "duration": 12,
+        "duration": 15,
         "density": 60,
         "show_until": "2027-01-15",
         "once_per_visit": false

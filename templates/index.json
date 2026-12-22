@@ -10,6 +10,7 @@
 {
   "order": [
     "dynamic_search",
+    "seasonal_snow_XYhPAf",
     "home-hero",
     "home-divisions",
     "home-why-paquin",
@@ -35,6 +36,17 @@
         "color": "#ffffff",
         "background": "#000000",
         "opacity": 64
+      }
+    },
+    "seasonal_snow_XYhPAf": {
+      "type": "seasonal-snow",
+      "name": "Seasonal snow",
+      "settings": {
+        "enabled": true,
+        "duration": 12,
+        "density": 50,
+        "show_until": "2027-01-15",
+        "once_per_visit": true
       }
     },
     "home-hero": {
@@ -137,6 +149,7 @@
         "heading_large": "",
         "heading_size": "h1",
         "show_numbering": false,
+        "hide_number_underscore": false,
         "columns": "4",
         "theme": "alt"
       }

@@ -32,14 +32,24 @@
     var W,H,R=Math.min(window.devicePixelRatio||1,2),F=[],N=Math.round(DENS*(innerWidth<768?.5:1)),FADE=2500,el=0,last=0,raf=0,seen=true,io;
     function size(){W=hero.clientWidth;H=hero.clientHeight;c.width=W*R;c.height=H*R;x.setTransform(R,0,0,R,0,0)}
     size();
-    for(var i=0;i<N;i++)F.push({x:Math.random()*W,y:Math.random()*H*1.2-H*.2,r:Math.random()*1.8+.8,s:Math.random()*.5+.35,p:Math.random()*6.3,a:Math.random()*.45+.3});
+    function sprite(n,cr){var s=document.createElement('canvas');s.width=s.height=n;var g=s.getContext('2d');
+      if(!cr){var r=g.createRadialGradient(n/2,n/2,0,n/2,n/2,n/2);r.addColorStop(0,'#fff');r.addColorStop(.4,'rgba(255,255,255,.75)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,n,n)}
+      else{var L=n*.4;g.translate(n/2,n/2);g.strokeStyle='#fff';g.lineCap='round';g.lineWidth=n/18;g.shadowColor='rgba(255,255,255,.7)';g.shadowBlur=n/14;
+        for(var k=0;k<6;k++){g.beginPath();g.moveTo(0,0);g.lineTo(0,-L);[.55,.3].forEach(function(q){g.moveTo(0,-L*q);g.lineTo(-L*q*.4,-L*(q+.2));g.moveTo(0,-L*q);g.lineTo(L*q*.4,-L*(q+.2))});g.stroke();g.rotate(Math.PI/3)}}
+      return s}
+    var DOT=sprite(32),CRY=sprite(64,1);
+    for(var i=0;i<N;i++){var z=Math.pow(Math.random(),1.4),cr=Math.random()<.18;
+      F.push({x:Math.random()*W,y:Math.random()*H*1.2-H*.2,z:z,cr:cr,d:cr?15+z*12:4+z*8,s:.25+z*.6,p:Math.random()*6.3,a:cr?.55+z*.3:.35+z*.45,o:Math.random()*6.3,v:(Math.random()-.5)*.0008})}
+    F.sort(function(a,b){return a.z-b.z});
     function frame(t){
       var dt=last?Math.min(t-last,50):16;last=t;el+=dt;
-      var g=el<800?el/800:el>DUR-FADE?Math.max(0,(DUR-el)/FADE):1;
-      x.clearRect(0,0,W,H);x.fillStyle='#fff';
-      for(var i=0;i<N;i++){var f=F[i];f.y+=f.s*dt*.07;f.p+=dt*.0012;f.x+=Math.sin(f.p)*.25;
-        if(f.y>H+4){f.y=-4;f.x=Math.random()*W}
-        x.globalAlpha=f.a*g;x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()}
+      var g=el<800?el/800:el>DUR-FADE?Math.max(0,(DUR-el)/FADE):1,wind=Math.sin(el*.0004)*.15;
+      x.setTransform(R,0,0,R,0,0);x.clearRect(0,0,W,H);
+      for(var i=0;i<N;i++){var f=F[i];f.y+=f.s*dt*.07;f.p+=dt*.001;f.x+=(Math.sin(f.p)*(.15+f.z*.35)+wind)*dt/16;
+        if(f.y>H+f.d){f.y=-f.d;f.x=Math.random()*W}
+        x.globalAlpha=f.a*g;
+        if(f.cr){f.o+=f.v*dt;var cs=Math.cos(f.o)*R,sn=Math.sin(f.o)*R;x.setTransform(cs,sn,-sn,cs,f.x*R,f.y*R);x.drawImage(CRY,-f.d/2,-f.d/2,f.d,f.d);x.setTransform(R,0,0,R,0,0)}
+        else x.drawImage(DOT,f.x-f.d/2,f.y-f.d/2,f.d,f.d)}
       if(el>=DUR){stop();return}
       raf=requestAnimationFrame(frame)}
     function run(){cancelAnimationFrame(raf);if(!document.hidden&&seen){last=0;raf=requestAnimationFrame(frame)}}

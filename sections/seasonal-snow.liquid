@@ -19,11 +19,12 @@
 <script>
 (function(){
   var DUR={{ section.settings.duration | default: 12 }}*1000,DENS={{ section.settings.density | default: 40 }},UNTIL={{ section.settings.show_until | strip | json }},ONCE={{ section.settings.once_per_visit | json }};
-  var hero=document.querySelector('.section--hero-home');if(!hero||!window.matchMedia)return;
-  var rm=matchMedia('(prefers-reduced-motion: reduce)');if(rm.matches)return;
+  if(!window.matchMedia)return;
+  var hero,rm=matchMedia('(prefers-reduced-motion: reduce)');if(rm.matches)return;
   if(/^\d{4}-\d{2}-\d{2}$/.test(UNTIL)&&new Date()>new Date(UNTIL+'T23:59:59'))return;
-  if(ONCE){try{if(sessionStorage.getItem('pq-snow'))return;sessionStorage.setItem('pq-snow','1')}catch(e){}}
   function start(){
+    hero=document.querySelector('.section--hero-home');if(!hero||rm.matches)return;
+    if(ONCE){try{if(sessionStorage.getItem('pq-snow'))return;sessionStorage.setItem('pq-snow','1')}catch(e){}}
     var c=document.createElement('canvas'),x=c.getContext('2d');if(!x)return;
     c.className='pq-snow';c.setAttribute('aria-hidden','true');
     var ov=hero.querySelector('.section__overlay');ov?ov.parentNode.insertBefore(c,ov.nextSibling):hero.insertBefore(c,hero.firstChild);

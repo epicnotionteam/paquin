@@ -44,7 +44,7 @@
       "settings": {
         "enabled": true,
         "duration": 12,
-        "density": 50,
+        "density": 60,
         "show_until": "2027-01-15",
         "once_per_visit": false
       }

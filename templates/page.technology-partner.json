@@ -66,34 +66,19 @@
         "subheading": "Why Labom",
         "content": "<p>Labom has specialized in pressure and temperature measurement since 1968. The family-run German company builds instruments to order, configuring process connection, materials, display and measuring range for each measuring point.</p><p>Paquin works with Labom where that engineering pays off: aggressive or hot media, sanitary lines, hydrogen service and hazardous areas, typically for one measuring point or a small set at a time.</p>",
         "content_more": "",
+        "lead_paragraph": true,
+        "quote": "Especially individual, customised solutions are a trademark.",
+        "quote_source": "Labom",
+        "spec_style": "stats",
         "specs_heading": "Labom at a glance",
         "products_heading": "Paquin products",
         "products": [],
         "anchor": "",
-        "theme": "base",
-        "lead_paragraph": true,
-        "quote": "Especially individual, customised solutions are a trademark.",
-        "quote_source": "Labom",
-        "spec_style": "stats"
+        "theme": "base"
       }
     },
     "technology-overview": {
       "type": "technology-tabs",
-      "settings": {
-        "heading_small": "Technology Overview",
-        "heading_large": "Core Technologies in Depth",
-        "heading_size": "h2",
-        "intro": "The technology behind Labom instruments, with key figures and the Paquin products that use it.",
-        "show_numbering": true,
-        "columns": "3",
-        "layout": "tabs",
-        "open_text": "Explore the technology",
-        "close_text": "Close",
-        "theme": "base",
-        "card_images": false,
-        "product_photo_fallback": true,
-        "video_label": "Watch video"
-      },
       "blocks": {
         "tab_1": {
           "type": "tab",
@@ -101,6 +86,8 @@
             "label": "Diaphragm Seal Systems",
             "summary": "Isolating gauges and transmitters from aggressive, viscous and hot media, from -130 °F to 752 °F and up to 15,229 psi.",
             "anchor": "diaphragm-seals",
+            "video_url": "https://www.youtube.com/watch?v=XileMJrF8yU",
+            "media_caption": "How a diaphragm seal works (1 min)",
             "heading": "Protecting the Measurement From the Process",
             "subheading": "How it works",
             "content": "<p>A diaphragm seal puts a thin diaphragm between the process and the instrument. A sealed fill fluid carries the pressure across, so the instrument never touches aggressive, viscous or hot media.</p><ul><li><strong>Volume-optimized design</strong> for fast response and small temperature errors</li><li><strong>Wetted materials</strong> from 316L to Hastelloy, tantalum, PTFE or gold</li><li><strong>Fill fluids</strong> for -130 °F to 752 °F (-90 °C to 400 °C)</li></ul>",
@@ -114,9 +101,7 @@
               "dd4200-saddle-flange-for-welding-into-pipes",
               "dd8050-threaded-diaphragm-seal-for-high-pressure-applications",
               "de1-flush-mount-threaded-diaphragm-seal"
-            ],
-            "video_url": "https://www.youtube.com/watch?v=XileMJrF8yU",
-            "media_caption": "How a diaphragm seal works (1 min)"
+            ]
           }
         },
         "tab_2": {
@@ -166,6 +151,8 @@
             "label": "Digital Transmitters",
             "summary": "PASCAL pressure and differential pressure transmitters with HART®, PROFIBUS PA and IO-Link, accurate to 0.07 %.",
             "anchor": "transmitters",
+            "video_url": "https://www.youtube.com/watch?v=ZwobG4Foz-c",
+            "media_caption": "The PASCAL CV4 process transmitter (1 min)",
             "heading": "PASCAL Transmitters: Modular, Accurate and Connected",
             "subheading": "Smart measurement",
             "content": "<p>Labom's PASCAL transmitters are built from plug-and-play modules: display, switching and HART® modules can be swapped on site without recalibration.</p><ul><li><strong>0.07 % reference accuracy</strong> and up to 100:1 turndown (CI4350)</li><li><strong>HART®, PROFIBUS PA and IO-Link</strong> communication</li><li><strong>IP69K stainless steel housing</strong> for washdown (CV3300)</li></ul>",
@@ -178,9 +165,7 @@
               "ci4350-heavy-duty-differential-pressure-level-transmitter",
               "ca1510-hygienic-design-with-iolink",
               "ck5-ns-100-160-mechanical-gauge-integrated-pressure-transmitter"
-            ],
-            "video_url": "https://www.youtube.com/watch?v=ZwobG4Foz-c",
-            "media_caption": "The PASCAL CV4 process transmitter (1 min)"
+            ]
           }
         },
         "tab_5": {
@@ -219,7 +204,7 @@
             "specs": "Accuracy class | 0.25 / 0.6 (BA6)\nPressure range | Vacuum to 14,500 psi (1,000 bar)\nOverload | Up to 50× (BE2)\nSafety | ATEX/UKEX, SIL2",
             "products_heading": "Paquin products",
             "products": [
-              "ba6-high-accuracy-for-test-measurement",
+              "ba6-high-accuracy-pressure-gauge-for-test-measurement",
               "be2-diaphragm-pressure-gauge-14psi-to-362psi-integrated-pressure-switch",
               "br42-bourdon-tube-visual-pressure-gauge-integrated-mechanical-vacuum-low-medium-high-pressure-switch-diaphragm-seal",
               "bb2-absolute-gauges-diaphragm-seals-for-chemicals-heavy-duty-applications-ex-requirements",
@@ -235,19 +220,25 @@
         "tab_4",
         "tab_5",
         "tab_6"
-      ]
+      ],
+      "settings": {
+        "heading_small": "Technology Overview",
+        "heading_large": "Core Technologies in Depth",
+        "heading_size": "h2",
+        "intro": "The technology behind Labom instruments, with key figures and the Paquin products that use it.",
+        "show_numbering": true,
+        "layout": "tabs",
+        "columns": "3",
+        "open_text": "Explore the technology",
+        "close_text": "Close",
+        "card_images": false,
+        "product_photo_fallback": true,
+        "video_label": "Watch video",
+        "theme": "base"
+      }
     },
     "paquin-adds": {
       "type": "content-blocks",
-      "settings": {
-        "heading_small": "Built to Order",
-        "heading_large": "From Measuring Point to Made-to-Order Instrument",
-        "heading_size": "h2",
-        "show_numbering": true,
-        "columns": "4",
-        "theme": "alt",
-        "hide_number_underscore": true
-      },
       "blocks": {
         "item_1": {
           "type": "content-block",
@@ -295,7 +286,16 @@
         "item_2",
         "item_3",
         "item_4"
-      ]
+      ],
+      "settings": {
+        "heading_small": "Built to Order",
+        "heading_large": "From Measuring Point to Made-to-Order Instrument",
+        "heading_size": "h2",
+        "show_numbering": true,
+        "hide_number_underscore": true,
+        "columns": "4",
+        "theme": "alt"
+      }
     },
     "partner-cta": {
       "type": "hero-inline",
@@ -311,21 +311,6 @@
     },
     "specialty-technologies": {
       "type": "technology-tabs",
-      "settings": {
-        "heading_small": "Specialty Technologies",
-        "heading_large": "Specialty Designs for Measuring Points Standard Instruments Cannot Handle",
-        "heading_size": "h2",
-        "intro": "Problem-solving designs from Labom. Select one to see how it works.",
-        "show_numbering": true,
-        "columns": "3",
-        "layout": "cards",
-        "open_text": "See how it works",
-        "close_text": "Close",
-        "theme": "alt",
-        "card_images": true,
-        "product_photo_fallback": true,
-        "video_label": "Watch video"
-      },
       "blocks": {
         "specialty_1": {
           "type": "tab",
@@ -333,6 +318,8 @@
             "label": "Clamp-On Temperature",
             "summary": "A patented Pt100 sensor that measures through the pipe wall: no thermowell, no welding and no opening in the line.",
             "anchor": "clamp-on",
+            "video_url": "https://www.youtube.com/watch?v=5FuB0EinHdA",
+            "media_caption": "Labom clamp-on temperature measurement (1 min)",
             "heading": "Non-Invasive Temperature Measurement With Clamp-On Technology",
             "subheading": "How it works",
             "content": "<p>The patented GA261 clamps to the outside of the pipe and measures the pipe-wall temperature. Nothing enters the process: no thermowell, no welding and no extra surface to clean.</p><ul><li><strong>Fits existing pipe</strong> from 4 to 300 mm, with no welding</li><li><strong>Built-in thermal isolation,</strong> so no extra insulation is needed</li><li><strong>Replaceable insert</strong> that can be recalibrated without a new installation</li></ul>",
@@ -344,9 +331,7 @@
               "ga261-non-invasive-clamp-on-resistance-thermometer-pt100-for-pipe-temperature-measurement",
               "type-series-ga2200-resistance-thermometer-pt100-non-invasive-for-measuring-the-temperature-of-pipe-walls",
               "fu-pipe-clip-on-mechanical-temperature-switch-integrated-visual-gauge"
-            ],
-            "video_url": "https://www.youtube.com/watch?v=5FuB0EinHdA",
-            "media_caption": "Labom clamp-on temperature measurement (1 min)"
+            ]
           }
         },
         "specialty_2": {
@@ -355,6 +340,8 @@
             "label": "REconnect Quick Coupling",
             "summary": "Remove, replace or calibrate the instrument on a diaphragm seal system without opening the process or losing fill fluid.",
             "anchor": "reconnect",
+            "video_url": "https://www.youtube.com/watch?v=zpyW4svyS6k",
+            "media_caption": "The REconnect quick coupling (1.5 min)",
             "heading": "Service the Instrument Without Opening the Process",
             "subheading": "The problem it solves",
             "content": "<p>Servicing the instrument on a diaphragm seal normally means opening the process. The REconnect coupling sits between instrument and seal, so the instrument can be removed and refitted without leaks, fill-fluid loss or air entry.</p><ul><li><strong>Process stays closed</strong> during replacement or calibration</li><li><strong>Back online</strong> immediately</li><li><strong>Silicone-free and vacuum-proof,</strong> autoclavable on request</li></ul>",
@@ -367,9 +354,7 @@
               "da810-diaphragm-seal-for-low-pressure-applications",
               "db-flanged-diaphragm-seal-with-extension",
               "dd4200-saddle-flange-for-welding-into-pipes"
-            ],
-            "video_url": "https://www.youtube.com/watch?v=zpyW4svyS6k",
-            "media_caption": "The REconnect quick coupling (1.5 min)"
+            ]
           }
         },
         "specialty_3": {
@@ -456,20 +441,25 @@
         "specialty_4",
         "specialty_5",
         "specialty_6"
-      ]
+      ],
+      "settings": {
+        "heading_small": "Specialty Technologies",
+        "heading_large": "Specialty Designs for Measuring Points Standard Instruments Cannot Handle",
+        "heading_size": "h2",
+        "intro": "Problem-solving designs from Labom. Select one to see how it works.",
+        "show_numbering": true,
+        "layout": "cards",
+        "columns": "3",
+        "open_text": "See how it works",
+        "close_text": "Close",
+        "card_images": true,
+        "product_photo_fallback": true,
+        "video_label": "Watch video",
+        "theme": "alt"
+      }
     },
     "see-it-in-action": {
       "type": "technology-media",
-      "settings": {
-        "heading_small": "See It in Action",
-        "heading_large": "Labom Technology on Film",
-        "heading_size": "h2",
-        "intro": "Short films from Labom on how its specialty designs work in the process.",
-        "list_heading": "More videos",
-        "playing_text": "Selected",
-        "photo_columns": "4",
-        "theme": "dark"
-      },
       "blocks": {
         "video_1": {
           "type": "video",
@@ -569,7 +559,17 @@
         "photo_2",
         "photo_3",
         "photo_4"
-      ]
+      ],
+      "settings": {
+        "heading_small": "See It in Action",
+        "heading_large": "Labom Technology on Film",
+        "heading_size": "h2",
+        "intro": "Short films from Labom on how its specialty designs work in the process.",
+        "list_heading": "More videos",
+        "playing_text": "Selected",
+        "photo_columns": "4",
+        "theme": "dark"
+      }
     }
   },
   "order": [

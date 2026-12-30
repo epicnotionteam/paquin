@@ -49,11 +49,6 @@
       <meta name="description" content="{{ page_description | escape }}">
     {% endif %}
 
-    {%- comment -%} TEMPORARY (added 2026-12-30): business profile verification — homepage only. Remove after verification completes. {%- endcomment -%}
-    {%- if request.page_type == 'index' -%}
-      <meta name="business-profile-verification" content="8LblJKs8OhfY35Cjb_xv1Q0VN67PJ4Mgb3lJwTzF3A0">
-    {%- endif -%}
-
     {% render 'favicon' %}
 
     <!--
